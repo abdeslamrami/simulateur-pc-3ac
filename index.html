@@ -386,7 +386,7 @@ function lampe(x,y,b,nom,grille){var s='',k=Math.min(1,b||0);
  if(b>0.02)s+='<circle cx="'+x+'" cy="'+y+'" r="17" style="fill:url(#gLampF);opacity:'+(0.25+0.75*k).toFixed(2)+'"/>';
  s+=L(x-12,y-12,x+12,y+12)+L(x+12,y-12,x-12,y+12)+C(x,y,18,'none',ENC,2);
  if(grille)s+=L(x-24,y-24,x+24,y+24,ROUGE,3);if(nom)s+=T(x,y+40,nom,{c:'ts'});return s}
-function pile(x,y,u){return '<g filter="url(#sh)">'+R(x-14,y-22,28,44,'url(#gPanel)',ENC,6,2)+'</g>'+L(x-6,y-20,x-6,y+20,ENC,2.5)+L(x+8,y-10,x+8,y+10,ENC,6)+T(x-18,y-26,'+',{s:18,b:1,f:ROUGE})+T(x+20,y-26,'−',{s:18,b:1})+(u?T(x,y+40,u,{c:'ts'}):'')}
+function pile(x,y,u,ns){return (ns?'':fil('M'+(x-28)+' '+y+'H'+(x-10)+'M'+(x+10)+' '+y+'H'+(x+28)))+'<g filter="url(#sh)">'+R(x-14,y-22,28,44,'url(#gPanel)',ENC,6,2)+'</g>'+L(x-6,y-20,x-6,y+20,ENC,2.5)+L(x+8,y-10,x+8,y+10,ENC,6)+T(x-18,y-26,'+',{s:18,b:1,f:ROUGE})+T(x+20,y-26,'−',{s:18,b:1})+(u?T(x,y+40,u,{c:'ts'}):'')}
 function inter(x,y,ferme){return '<g filter="url(#sh)">'+R(x-26,y-18,52,36,'url(#gPanel)',ENC,6,2)+'</g>'+C(x-20,y,4,'url(#gMetal)',ENC)+C(x+20,y,4,'url(#gMetal)',ENC)+(ferme?L(x-20,y,x+20,y,ENC,3):L(x-20,y,x+14,y-18,ENC,3))+T(x,y+30,ferme?'K fermé':'K ouvert',{c:'ts'})}
 function appareil(x,y,l,val){return '<g filter="url(#sh)">'+C(x,y,18,'url(#gPanel)',ENC,2)+'</g>'+T(x,y+6,l,{s:17,b:1})+(val?T(x,y+36,val,{b:1,f:'var(--ta)'}):'')}
 function fil(d){return PA(d,ENC,2.5)}
@@ -1531,7 +1531,7 @@ window.appareil=function(x,y,l,val){
   +T(x,y+1,l,{s:13,b:1,f:'#c9f7a5'})
   +C(x-13,y+12,2.8,'url(#gbR)','#7a1c1b',.8)+C(x+13,y+12,2.8,'#2b2a28','#000',.8)
   +(val?T(x,y+40,val,{b:1,f:'var(--ta)'}):'')};
-window.pile=function(x,y,u){return '<g filter="url(#sh)">'+R(x-15,y-23,30,46,'url(#gBat)',ENC,7,2)+'</g>'+R(x-5,y-27,10,5,'url(#gMetal)',ENC,2,1.2)+L(x-6,y-20,x-6,y+20,ENC,2.5)+L(x+8,y-10,x+8,y+10,ENC,6)+T(x-19,y-26,'+',{s:18,b:1,f:ROUGE})+T(x+21,y-26,'−',{s:18,b:1})+(u?T(x,y+41,u,{c:'ts'}):'')};
+window.pile=function(x,y,u,ns){return (ns?'':fil('M'+(x-28)+' '+y+'H'+(x-10)+'M'+(x+10)+' '+y+'H'+(x+28)))+'<g filter="url(#sh)">'+R(x-15,y-23,30,46,'url(#gBat)',ENC,7,2)+'</g>'+R(x-5,y-27,10,5,'url(#gMetal)',ENC,2,1.2)+L(x-6,y-20,x-6,y+20,ENC,2.5)+L(x+8,y-10,x+8,y+10,ENC,6)+T(x-19,y-26,'+',{s:18,b:1,f:ROUGE})+T(x+21,y-26,'−',{s:18,b:1})+(u?T(x,y+41,u,{c:'ts'}):'')};
 window.inter=function(x,y,ferme){return '<g filter="url(#sh)">'+R(x-27,y-18,54,36,'url(#gBody)',ENC,7,2)+'</g>'+C(x-20,y,4.5,'url(#gMetal)',ENC)+C(x+20,y,4.5,'url(#gMetal)',ENC)+(ferme?L(x-20,y,x+20,y,ENC,3.2):L(x-20,y,x+14,y-18,ENC,3.2)+C(x+14,y-18,3.6,'url(#gbO)',ENC,1.2))+T(x,y+31,ferme?'K fermé':'K ouvert',{c:'ts'})};
 window.courant=function(pts,t,I,coul){if(!(I>0))return '';var segs=[],tot=0,i;for(i=0;i<pts.length-1;i++){var l=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);segs.push(l);tot+=l}
  var s='',n=Math.floor(tot/45),off=(t*0.001*(20+Math.min(1,I)*90))%45,c=coul||ORANGE;
