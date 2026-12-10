@@ -542,7 +542,7 @@ draw:function(S,V,t){var A=RAB[V.s][V.m],M=MAB[V.m],p=S.p,rr=V.go&&A.r?A.r*Math.
  s+=T(310,346,M[0]+' + '+SAB[V.s],{c:'ts'});
  return{svg:s,m:[['Métal',M[0]+' ('+M[1]+')'],['Solution',V.s==='hcl'?'acide chlorhydrique':'soude'],['Réaction ?',V.go&&p>.3?(react?'oui':'non'):'—'],['Observation',V.go&&p>.3?(react?A.obs:'aucune transformation visible'):'—'],['Gaz dégagé',gaz?'dihydrogène H₂':'—'],['Test à la flamme',V.f?(gaz&&p>.35?'petite détonation (« pop »)':'rien de particulier'):'à réaliser'],['Équation',V.c?'?':(V.go&&p>.5?(react?A.eq:'pas de réaction'):'—')]],
  st:!V.go?['Choisissez le métal et la solution, puis « Verser la solution ».','info']:p<.4?['Observez le tube…','info']:react?['Le métal se transforme en ions métalliques ; le gaz dégagé est le dihydrogène H₂.','ok']:['Pas de réaction : le '+M[0].toLowerCase()+' n’est pas attaqué par cette solution.','warn']}}});
-act({id:'t3c1tp',ch:1,page:20,title:'TP · Identifier les ions d’une solution inconnue',desc:'Séance TP : on teste la solution avec la soude et le nitrate d’argent.',
+act({id:'t3c1tp',ch:1,page:20,title:'Tâche 6 (TP) · Identifier les ions d’une solution inconnue',desc:'Séance TP : on teste la solution avec la soude et le nitrate d’argent.',
 in:[{k:'x',l:'Solution inconnue',t:'sel',o:[['fecl3','Solution n° 1'],['cuso4','Solution n° 2'],['alcl3','Solution n° 3'],['fecl2','Solution n° 4'],['nacl','Solution n° 5']],val:'fecl2'},{k:'s',l:'Ajouter la soude (tube 1)',t:'tog'},{k:'n',l:'Ajouter AgNO₃ (tube 2)',t:'tog'}],
 mat:['Solution à tester','Tubes à essai','Compte-gouttes','Solution de soude','Nitrate d’argent','Bécher'],
 pre:'Vérifier le matériel. Verser un peu de solution dans les tubes 1 et 2.',
@@ -712,7 +712,7 @@ init:function(S){S.p=0},change:function(S,V,k){if(k!=='c'&&k!=='go')S.p=0},step:
 draw:function(S,V,t){var I=pileInfo(V.a,V.b),same=V.a===V.b,E=I.eq,m=V.c;
  return{svg:pileSvg(V.a,V.b,{wires:true,closed:V.go,p:S.p,read:V.go?'+'+fr(I.dE*50,0)+' mA':'0',t:t}),m:[['Pôle − : oxydation',same?'—':m?'?':E.ox],['Pôle + : réduction',same?'—':m?'?':E.red],['Équation bilan',same?'—':m?'?':E.bilan]],st:same?['Choisissez deux métaux différents.','warn']:S.p>.5?['Pôle − : disparition d’une partie de la plaque de '+CPL[I.neg].s+' ; pôle + : dépôt de '+CPL[I.pos].s+' sur la plaque.','ok']:['Cliquez sur « Faire fonctionner la pile ».','info']}}});
 var TPS=['0 · Choisir les deux demi-piles','1 · Placer le pont salin','2 · Voltmètre : mesurer la tension','3 · Inverser le branchement du multimètre','4 · Ampèremètre en série avec la lampe','5 · Retirer le pont salin'];
-act({id:'t3c3tp',ch:3,page:57,title:'TP · Réaliser une pile à partir de deux demi-piles',desc:'On monte la pile, on mesure, on inverse le multimètre puis on retire le pont salin.',
+act({id:'t3c3tp',ch:3,page:57,title:'Tâche 4 (TP) · Réaliser une pile à partir de deux demi-piles',desc:'On monte la pile, on mesure, on inverse le multimètre puis on retire le pont salin.',
 in:[{k:'a',l:'Demi-pile 1',t:'sel',o:PMO,val:'zn'},{k:'b',l:'Demi-pile 2',t:'sel',o:PMO,val:'cu'},{k:'e',l:'Étape du protocole (0 à 5)',min:0,max:5,val:0,step:1}],
 mat:['Béchers','Plaques de zinc, cuivre, fer','Solutions de sulfate de cuivre, sulfate de zinc, chlorure de fer II','Solution de chlorure de sodium et papier filtre','Multimètre, lampe, fils, pinces crocodile'],
 pre:'Vérifier le matériel nécessaire. Couples : Cu²⁺/Cu ; Zn²⁺/Zn ; Fe²⁺/Fe.',
@@ -775,7 +775,7 @@ ret:['Au niveau de l’électrode reliée au pôle +, il y a oxydation ; au pôl
 init:function(S){S.p=0},change:function(S,V,k){if(k==='x')S.p=0},step:function(S,V,d){S.p=Math.max(0,Math.min(1,S.p+(V.on?d*.12:0)))},
 draw:function(S,V,t){var c=ELC[V.x],m=V.c;return{svg:elecSvg(c,{p:S.p,t:t,on:V.on,i:V.i}),m:[['Pôle + : oxydation',m?'?':c.ox],['Pôle − : réduction',m?'?':c.red],['Observation à l’anode',S.p>.3?c.oa:'—'],['Observation à la cathode',S.p>.3?c.oc:'—']],st:S.p>.3?['Anode : '+c.oa+' ; cathode : '+c.oc+'.','ok']:['Cliquez sur « Mettre en marche ».','info']}}});
 var TPC=['0 · Nettoyer l’objet à cuivrer (papier abrasif)','1 · Verser la solution de sulfate de cuivre dans le bécher','2 · Plonger plaque de cuivre et objet ; relier + à la plaque, − à l’objet','3 · Brancher le générateur continu : dépôt rougeâtre','4 · Conclure : le cuivrage est une application de l’électrolyse'];
-act({id:'t3c4tp',ch:4,page:68,title:'TP · Cuivrer un objet métallique',desc:'On dépose une couche de cuivre sur un objet métallique par électrolyse.',
+act({id:'t3c4tp',ch:4,page:68,title:'Tâche 2 (TP) · Cuivrer un objet métallique',desc:'On dépose une couche de cuivre sur un objet métallique par électrolyse.',
 in:[{k:'o',l:'Objet à cuivrer',t:'sel',o:[['Clou','Clou'],['Clé','Clé'],['Cuillère','Cuillère']]},{k:'e',l:'Étape du protocole (0 à 4)',min:0,max:4,val:0,step:1},{k:'i',l:'Afficher les ions',t:'tog'}],
 mat:['Plaque de cuivre','Objet métallique (cuillère, clé, clou)','Bécher','Solution de sulfate de cuivre','Générateur continu','Fils, pinces crocodile','Papier abrasif'],
 pre:'Couple Cu²⁺/Cu. L’objet est nettoyé avant l’électrolyse.',
@@ -827,7 +827,7 @@ ret:['Signal : phénomène qui se propage et peut être détecté par un capteur
 draw:function(S,V,t){var E=SIG[V.x],m=V.c,col=SIGCOL[E[1]],s=R(50,110,120,130,'var(--bn)',ENC,12,2)+R(510,110,120,130,'var(--bn)',ENC,12,2)+T(110,92,'Source',{c:'ts'})+T(570,92,'Récepteur',{c:'ts'})+T(110,178,E[0].split(' ')[0],{b:1})+T(570,170,'Capteur',{c:'ts'})+T(570,190,E[3].split(' ')[0],{b:1})+wavesSvg(E[1],185,495,175,t,col);
  return{svg:s,m:[['Type de signal',m?'?':'signal '+E[1]],['Ce qui se propage',m?'?':E[2]],['Visible / audible',m?'?':E[4]],['Capteur',E[3]]],st:m?['Identifiez le signal puis concluez.','info']:[E[0]+' : signal '+E[1]+'. '+E[5],'ok']}}});
 function nf(x,d){var s=fr(x,d).split(',');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return s.join(',')}
-act({id:'t3c5f',ch:5,page:78,title:'Fréquence et audibilité d’un son',desc:'La fréquence est le nombre de vibrations par seconde, en hertz. L’oreille entend de 20 Hz à 20 000 Hz.',
+act({id:'t3c5f',ch:5,page:78,title:'Tâche 2 · Fréquence et audibilité d’un son',desc:'La fréquence est le nombre de vibrations par seconde, en hertz. L’oreille entend de 20 Hz à 20 000 Hz.',
 in:[{k:'f',l:'Fréquence',t:'sel',o:[['10','10 Hz'],['20','20 Hz'],['100','100 Hz'],['440','440 Hz'],['2000','2 000 Hz'],['20000','20 000 Hz'],['30000','30 000 Hz']],val:'440'},{k:'son',l:'Écouter (1 s)',t:'btn'}],
 mat:['Générateur de fréquences'],pre:'Infrasons : f < 20 Hz. Sons audibles : 20 Hz ≤ f ≤ 20 000 Hz. Ultrasons : f > 20 000 Hz.',
 ex:['Lire la fréquence.','La situer sur l’axe.','Conclure : audible, infrason ou ultrason.'],
@@ -840,7 +840,7 @@ draw:function(S,V){var f=+V.f,lx=function(v){return 50+580*Math.log(v)/Math.log(
 var DIS={sonar:['Sonar du bateau (ultrasons dans l’eau)',1500,1.3,1,'m/s'],radar:['Radar de recul (ultrasons dans l’air)',340,.002,1,'m/s'],echo:['Échographie (ultrasons dans les tissus)',1500,.000009,1,'m/s'],laser:['Laser Terre – Lune (lumière)',300000000,2.56,1,'km/s'],canne:['Canne électronique (ultrasons dans l’air)',340,.01,1,'m/s'],eclair:['Orage : éclair puis tonnerre (aller simple)',340,3,0,'m/s']};
 function fmtT(s){return s>=1?nf(s,2)+' s':s>=.001?nf(s*1000,2)+' ms':nf(s*1e6,1)+' µs'}
 function fmtD(m){return m>=1e6?nf(m/1000,0)+' km':m>=1000?nf(m,0)+' m':m>=1?nf(m,2)+' m':nf(m*1000,2)+' mm'}
-act({id:'t3c5t2',ch:5,page:82,title:'Tâche 2 · Distance avec la vitesse d’un signal',desc:'v = d / t. Si le signal est réfléchi, il parcourt l’aller et le retour : 2d = v × t.',
+act({id:'t3c5t2',ch:5,page:82,title:'Tâche 3 · Distance avec la vitesse d’un signal',desc:'v = d / t. Si le signal est réfléchi, il parcourt l’aller et le retour : 2d = v × t.',
 in:[{k:'x',l:'Situation',t:'sel',o:opts(DIS),val:'sonar'},{k:'k',l:'Facteur sur la durée mesurée',min:.5,max:2,val:1,step:.1},{k:'c',l:'Masquer la distance',t:'tog'}],
 mat:['Tableau des vitesses selon le milieu','Calculatrice'],
 pre:'La vitesse d’un signal dépend du milieu : son dans l’air 340 m/s, dans l’eau 1 500 m/s ; lumière 300 000 km/s dans le vide et dans l’air.',
@@ -935,7 +935,7 @@ rep:'Binôme : l’éclat augmente.\nSeul : I diminue et la lampe brille moins.'
 draw:function(S,V,t){var Rv=+V.R,c=circuitR(Rv,6,20,t,V.x),pts=[],r,I,s=c.s;
  for(r=0;r<=100;r+=5)pts.push([r,300/(1+r/20)]);s+=graphe(470,60,170,200,pts,100,0,300,ROUGE,'R (Ω)','I (mA)')+C(470+170*Rv/100,260-200*(c.I*1000)/300,6,EAU,ENC,2);
  return{svg:s,m:[['R',Rv+' Ω'],['I',fr(c.I*1000,0)+' mA'],['Éclat de la lampe',c.b>.75?'fort':c.b>.45?'moyen':'faible'],['Ohmmètre',V.om?Rv+' Ω':'—']],st:['R = '+Rv+' Ω → I = '+fr(c.I*1000,0)+' mA : plus R augmente, plus I diminue.','ok']}}});
-act({id:'t3c7inv',ch:7,page:102,title:'Séance d’investigation · R et intensité',desc:'Hypothèse : si la résistance augmente, alors l’intensité du courant diminue. Générateur 12 V, lampe de 20 Ω.',
+act({id:'t3c7inv',ch:7,page:102,title:'Tâche 2 · R et intensité (investigation)',desc:'Hypothèse : si la résistance augmente, alors l’intensité du courant diminue. Générateur 12 V, lampe de 20 Ω.',
 in:[{k:'R',l:'Valeur de R',t:'sel',o:[['40','40 Ω'],['50','50 Ω'],['60','60 Ω'],['70','70 Ω']],val:'40'},{k:'tab',l:'Afficher le tableau complet',t:'tog'}],
 mat:['Générateur','Lampe','Résistances de 40, 50, 60, 70 Ω','Ampèremètre'],
 pre:'Variable indépendante : la valeur de R. Variable dépendante : l’intensité I. Variables contrôlées : tension du générateur, lampe.',
@@ -944,7 +944,7 @@ bin:'Réalisez le protocole et complétez le tableau.',seul:'Rédigez la conclus
 draw:function(S,V,t){var Rv=+V.R,c=circuitR(Rv,12,20,t,'rheo'),s=c.s+T(560,52,'Résultats',{b:1}),vals=[40,50,60,70];
  vals.forEach(function(r,i){var I=12/(20+r),on=r===Rv;s+=R(450,70+i*44,180,38,on?'var(--ba)':'var(--bn)',on?'var(--boa)':GRIS,6,on?2.5:1)+T(470,94+i*44,'R = '+r+' Ω',{a:'start'})+T(620,94+i*44,V.tab||on?fr(I*1000,0)+' mA':'?',{a:'end',b:1})});
  return{svg:s,m:[['R',Rv+' Ω'],['I mesurée',fr(c.I*1000,0)+' mA']],st:V.tab?['I diminue quand R augmente : hypothèse confirmée.','ok']:['Relevez I pour chaque valeur de R.','info']}}});
-act({id:'t3c7t2a',ch:7,page:104,title:'Tâche 2 · Caractéristique d’un conducteur ohmique',desc:'La caractéristique U = f(I) est une droite passant par l’origine ; sa pente est R.',
+act({id:'t3c7t2a',ch:7,page:104,title:'Tâche 3 · Caractéristique d’un conducteur ohmique',desc:'La caractéristique U = f(I) est une droite passant par l’origine ; sa pente est R.',
 in:[{k:'Rr',l:'Résistance R',min:10,max:200,val:50,step:5,u:'Ω'},{k:'I',l:'Intensité I',min:0,max:240,val:120,step:10,u:'mA'}],
 mat:['Générateur variable','Résistor','Ampèremètre et voltmètre'],
 pre:'Loi d’Ohm : U = R × I, avec U en V, R en Ω et I en A.',
@@ -954,7 +954,7 @@ rep:'Binôme : R = 2 / 0,015 ≈ 133 Ω ; U = 133 × 0,06 ≈ 8 V.\nSeul : U = R
 draw:function(S,V){var Rr=+V.Rr,I=+V.I,U=Rr*I/1000,im=Math.min(240,12000/Rr),a=470-470,s=graphe(80,40,520,240,[[0,0],[im,Rr*im/1000]],240,0,12,ROUGE,'I (mA)','U (V)');
  s+=C(80+520*I/240,280-240*Math.min(12,U)/12,7,EAU,ENC,2)+T(340,330,'U = R × I = '+Rr+' × '+fr(I/1000,3)+' = '+fr(U,2)+' V',{b:1,f:'var(--ta)'});
  return{svg:s,m:[['R',Rr+' Ω'],['I',I+' mA = '+fr(I/1000,3)+' A'],['U = R × I',fr(U,2)+' V'],['Pente U / I',Rr+' V/A']],st:U>12?['Tension supérieure à 12 V : hors du graphique.','warn']:['La tension est proportionnelle à l’intensité.','ok']}}});
-act({id:'t3c7t2b',ch:7,page:105,title:'Tâche 2 · Calculer une résistance dans un circuit',desc:'On combine la loi d’Ohm et les lois des tensions et des intensités.',
+act({id:'t3c7t2b',ch:7,page:105,title:'Tâche 4 · Calculer une résistance dans un circuit',desc:'On combine la loi d’Ohm et les lois des tensions et des intensités.',
 in:[{k:'m',l:'Montage',t:'sel',o:[['serie','En série'],['deriv','En dérivation']]},{k:'Ug',l:'Tension du générateur',min:3,max:12,val:9,step:1,u:'V'},{k:'R1',l:'Résistance R₁',min:10,max:100,val:30,step:5,u:'Ω'},{k:'R2',l:'Résistance R₂',min:10,max:100,val:60,step:5,u:'Ω'},{k:'c',l:'Masquer les résultats',t:'tog'}],
 mat:['Générateur','Deux conducteurs ohmiques','Ampèremètre, voltmètre'],
 pre:'Série : Ug = U₁ + U₂ et I identique. Dérivation : Ug = U₁ = U₂ et I = I₁ + I₂.',
@@ -1133,7 +1133,7 @@ draw:function(S,V){var ys=[110,160,210,260],s='<path d="M200 40V310H320V40" styl
   if(on){var hh=y-70,rc=2*Math.sqrt(hh*(330-y)),d='M320 '+y,u;for(u=.05;u<=1.001;u+=.05)d+='L'+(320+rc*u).toFixed(1)+' '+(y+(330-y)*u*u).toFixed(1);s+=PA(d,EAU,4)}});
  s+=T(10,60,'Profondeur · pression',{a:'start',b:1,s:12});ys.forEach(function(y,i){s+=T(10,90+i*30,(i+1)+' : '+(y-70)/10+' cm · '+nf(101325+9800*(y-70)/1000,0)+' Pa',{a:'start',s:11,c:'ts'})});
  return{svg:s,m:[['Profondeurs','4, 9, 14 et 19 cm'],['Jet le plus fort','trou 4 (le plus bas)'],['Pression','augmente avec la profondeur']],st:V.c?['Observez les jets.','info']:['Plus la profondeur augmente, plus la pression et le jet sont importants.','ok']}}});
-act({id:'t3c10v',ch:10,page:157,title:'Tâche 2 (TP) · Volume d’un gaz et pression',desc:'À température constante, quand le volume diminue, la pression augmente (valeurs indicatives, 1 000 hPa pour 25 mL).',
+act({id:'t3c10v',ch:10,page:157,title:'Tâche 3 (TP) · Volume d’un gaz et pression',desc:'À température constante, quand le volume diminue, la pression augmente (valeurs indicatives, 1 000 hPa pour 25 mL).',
 in:[{k:'V',l:'Volume de l’air dans la seringue',min:10,max:30,val:25,step:1,u:'mL'},{k:'m',l:'Afficher les particules',t:'tog',val:true}],
 mat:['Seringue','Manomètre','Tube de liaison'],
 pre:'Variable indépendante : le volume du gaz. Variable dépendante : la pression. Contrôlée : la température. Hypothèse : si le volume diminue, alors la pression augmente.',
@@ -1143,7 +1143,7 @@ draw:function(S,V,t){var v=+V.V,p=25000/v,xp=360-v*10,s=R(60,130,300,60,'url(#gG
  s+=R(xp+12,132,360-xp-12,56,'rgba(239,159,39,.18)',null,0)+(V.m?agit(xp+12,132,360-xp-12,56,t,16,1,EAU):'')+dial(500,150,p,2500);
  s+=T(210,225,'V = '+v+' mL',{b:1})+T(340,300,'p × V ≈ '+nf(p*v,0)+' hPa·mL (constant)',{c:'ts'});
  return{svg:s,m:[['Volume',v+' mL'],['Pression (manomètre)',nf(p,0)+' hPa'],['p × V',nf(p*v,0)]],st:['Volume '+v+' mL : pression '+nf(p,0)+' hPa. Plus V diminue, plus p augmente.','ok']}}});
-act({id:'t3c10T',ch:10,page:155,title:'Tâche 2 · Température d’un gaz et pression',desc:'À volume constant, la pression d’un gaz augmente avec sa température (modèle indicatif).',
+act({id:'t3c10T',ch:10,page:155,title:'Tâche 4 · Température d’un gaz et pression',desc:'À volume constant, la pression d’un gaz augmente avec sa température (modèle indicatif).',
 in:[{k:'T',l:'Température du gaz',min:-20,max:100,val:20,step:5,u:'°C'},{k:'m',l:'Afficher les particules',t:'tog',val:true}],
 mat:['Ballon de baudruche','Eau chaude, eau glacée','Récipient rigide et manomètre'],
 pre:'Facteurs : profondeur d’un liquide, quantité de gaz, volume d’un gaz, température d’un gaz.',
@@ -1271,7 +1271,7 @@ draw:function(S,V){var Fm=+V.Fm,Ff=+V.Ff,s=R(30,262,620,12,'#777',null,3),k,nat=
  if(V.fo){var cy=228;s+=k3a(340,cy,340+Fm/5000*160,cy,VERT,5)+T(340+Fm/5000*160+6,cy-8,'Fm',{a:'start',b:1,f:VERT})+k3a(340,cy,340-Ff/5000*160,cy,ROUGE,5)+T(340-Ff/5000*160-6,cy-8,'f',{a:'end',b:1,f:ROUGE})+k3a(340,cy,340,cy+66,GRIS,4)+T(352,cy+62,'P',{a:'start',b:1})+k3a(340,cy,340,cy-62,GRIS,4)+T(352,cy-56,'R',{a:'start',b:1})}
  return{svg:s,m:[['Force motrice',Fm+' N'],['Frottement',Ff+' N'],['Les forces horizontales',Fm===Ff?'se compensent':'ne se compensent pas'],['Vitesse',fr(S.v,1)+' m/s']],st:Fm===Ff?['Forces qui se compensent : mouvement rectiligne uniforme.','ok']:['Forces qui ne se compensent pas : mouvement '+nat+'.','warn']}}});
 var CHT={parach:['Parachutiste',800],bille:['Bille dans l’eau (N)',2]};
-act({id:'t3c12t2b',ch:12,page:186,title:'Tâche 2 · Chute verticale : poids et frottement',desc:'Un corps tombe verticalement : le frottement de l’air (ou de l’eau) croît jusqu’à compenser le poids.',
+act({id:'t3c12t2b',ch:12,page:186,title:'Tâche 3 · Chute verticale : poids et frottement',desc:'Un corps tombe verticalement : le frottement de l’air (ou de l’eau) croît jusqu’à compenser le poids.',
 in:[{k:'x',l:'Corps',t:'sel',o:[['parach','Parachutiste (P = 800 N)'],['bille','Bille dans l’eau (P = 2 N)']]},{k:'f',l:'Frottement (en % du poids)',min:0,max:150,val:100,step:10,u:'%'}],
 mat:['Éprouvette d’huile','Bille métallique'],
 pre:'La poussée d’Archimède est négligée devant les autres forces.',
@@ -1284,7 +1284,7 @@ draw:function(S,V){var Pn=CHT[V.x][1],f=+V.f/100*Pn,s='',k,nat=V.f<100?'accélé
   if(V.x==='parach')s+=PA('M280 120Q340 40 400 120Z',ROUGE,2,'rgba(226,75,74,.5)')+L(300,120,340,190,ENC,1.5)+L(380,120,340,190,ENC,1.5)+C(340,200,12,'#e8c19a',ENC,2)+L(340,212,340,250,ENC,3);else s+=C(340,190,18,'#8d9298',ENC,2.5);
  s+=k3a(340,205,340,205+100,ROUGE,5)+T(352,310,'P = '+Pn+' N',{a:'start',b:1,f:ROUGE})+k3a(340,205,340,205-100*f/Pn,VERT,5)+T(352,200-100*f/Pn,'f = '+fr(f,V.x==='bille'?1:0)+' N',{a:'start',b:1,f:VERT});
  return{svg:s,m:[['Poids',Pn+' N'],['Frottement',fr(f,V.x==='bille'?1:0)+' N'],['Forces verticales',V.f==100?'se compensent':'ne se compensent pas'],['Nature',nat]],st:V.f==100?['Poids et frottement se compensent : mouvement rectiligne uniforme.','ok']:['Les forces ne se compensent pas : mouvement '+nat+'.','warn']}}});
-act({id:'t3c12t3',ch:12,page:189,title:'Tâche 3 · Distance d’arrêt',desc:'dA = dR + dF. La distance de réaction est l’aire du rectangle, celle de freinage l’aire du triangle sur le graphique v – t.',
+act({id:'t3c12t3',ch:12,page:189,title:'Tâche 4 · Distance d’arrêt',desc:'dA = dR + dF. La distance de réaction est l’aire du rectangle, celle de freinage l’aire du triangle sur le graphique v – t.',
 in:[{k:'v',l:'Vitesse du véhicule',min:20,max:130,val:72,step:2,u:'km/h'},{k:'tr',l:'Temps de réaction',min:.3,max:2.5,val:1,step:.1,u:'s'},{k:'r',l:'État de la route',t:'sel',o:[['7','Route sèche (a = 7 m/s²)'],['4','Route mouillée (a = 4 m/s²)']]},{k:'d',l:'Distance de l’obstacle',min:10,max:120,val:40,step:5,u:'m'},{k:'c',l:'Masquer le verdict',t:'tog'}],
 mat:['Graphique vitesse-temps','Calculatrice'],
 pre:'dR = v × tR (rectangle) ; dF = v × tF / 2 (triangle) ; dA = dR + dF.',
