@@ -542,7 +542,7 @@ draw:function(S,V,t){var A=RAB[V.s][V.m],M=MAB[V.m],p=S.p,rr=V.go&&A.r?A.r*Math.
  s+=T(310,346,M[0]+' + '+SAB[V.s],{c:'ts'});
  return{svg:s,m:[['Métal',M[0]+' ('+M[1]+')'],['Solution',V.s==='hcl'?'acide chlorhydrique':'soude'],['Réaction ?',V.go&&p>.3?(react?'oui':'non'):'—'],['Observation',V.go&&p>.3?(react?A.obs:'aucune transformation visible'):'—'],['Gaz dégagé',gaz?'dihydrogène H₂':'—'],['Test à la flamme',V.f?(gaz&&p>.35?'petite détonation (« pop »)':'rien de particulier'):'à réaliser'],['Équation',V.c?'?':(V.go&&p>.5?(react?A.eq:'pas de réaction'):'—')]],
  st:!V.go?['Choisissez le métal et la solution, puis « Verser la solution ».','info']:p<.4?['Observez le tube…','info']:react?['Le métal se transforme en ions métalliques ; le gaz dégagé est le dihydrogène H₂.','ok']:['Pas de réaction : le '+M[0].toLowerCase()+' n’est pas attaqué par cette solution.','warn']}}});
-act({id:'t3c1tp',ch:1,page:20,title:'Tâche 6 (TP) · Identifier les ions d’une solution inconnue',desc:'Séance TP : on teste la solution avec la soude et le nitrate d’argent.',
+act({id:'t3c1tp',ch:1,page:20,title:'Séance TP · Identifier les ions d’une solution inconnue',desc:'Séance TP : on teste la solution avec la soude et le nitrate d’argent.',
 in:[{k:'x',l:'Solution inconnue',t:'sel',o:[['fecl3','Solution n° 1'],['cuso4','Solution n° 2'],['alcl3','Solution n° 3'],['fecl2','Solution n° 4'],['nacl','Solution n° 5']],val:'fecl2'},{k:'s',l:'Ajouter la soude (tube 1)',t:'tog'},{k:'n',l:'Ajouter AgNO₃ (tube 2)',t:'tog'}],
 mat:['Solution à tester','Tubes à essai','Compte-gouttes','Solution de soude','Nitrate d’argent','Bécher'],
 pre:'Vérifier le matériel. Verser un peu de solution dans les tubes 1 et 2.',
@@ -712,7 +712,7 @@ init:function(S){S.p=0},change:function(S,V,k){if(k!=='c'&&k!=='go')S.p=0},step:
 draw:function(S,V,t){var I=pileInfo(V.a,V.b),same=V.a===V.b,E=I.eq,m=V.c;
  return{svg:pileSvg(V.a,V.b,{wires:true,closed:V.go,p:S.p,read:V.go?'+'+fr(I.dE*50,0)+' mA':'0',t:t}),m:[['Pôle − : oxydation',same?'—':m?'?':E.ox],['Pôle + : réduction',same?'—':m?'?':E.red],['Équation bilan',same?'—':m?'?':E.bilan]],st:same?['Choisissez deux métaux différents.','warn']:S.p>.5?['Pôle − : disparition d’une partie de la plaque de '+CPL[I.neg].s+' ; pôle + : dépôt de '+CPL[I.pos].s+' sur la plaque.','ok']:['Cliquez sur « Faire fonctionner la pile ».','info']}}});
 var TPS=['0 · Choisir les deux demi-piles','1 · Placer le pont salin','2 · Voltmètre : mesurer la tension','3 · Inverser le branchement du multimètre','4 · Ampèremètre en série avec la lampe','5 · Retirer le pont salin'];
-act({id:'t3c3tp',ch:3,page:57,title:'Tâche 4 (TP) · Réaliser une pile à partir de deux demi-piles',desc:'On monte la pile, on mesure, on inverse le multimètre puis on retire le pont salin.',
+act({id:'t3c3tp',ch:3,page:57,title:'Séance TP · Réaliser une pile à partir de deux demi-piles',desc:'On monte la pile, on mesure, on inverse le multimètre puis on retire le pont salin.',
 in:[{k:'a',l:'Demi-pile 1',t:'sel',o:PMO,val:'zn'},{k:'b',l:'Demi-pile 2',t:'sel',o:PMO,val:'cu'},{k:'e',l:'Étape du protocole (0 à 5)',min:0,max:5,val:0,step:1}],
 mat:['Béchers','Plaques de zinc, cuivre, fer','Solutions de sulfate de cuivre, sulfate de zinc, chlorure de fer II','Solution de chlorure de sodium et papier filtre','Multimètre, lampe, fils, pinces crocodile'],
 pre:'Vérifier le matériel nécessaire. Couples : Cu²⁺/Cu ; Zn²⁺/Zn ; Fe²⁺/Fe.',
@@ -775,7 +775,7 @@ ret:['Au niveau de l’électrode reliée au pôle +, il y a oxydation ; au pôl
 init:function(S){S.p=0},change:function(S,V,k){if(k==='x')S.p=0},step:function(S,V,d){S.p=Math.max(0,Math.min(1,S.p+(V.on?d*.12:0)))},
 draw:function(S,V,t){var c=ELC[V.x],m=V.c;return{svg:elecSvg(c,{p:S.p,t:t,on:V.on,i:V.i}),m:[['Pôle + : oxydation',m?'?':c.ox],['Pôle − : réduction',m?'?':c.red],['Observation à l’anode',S.p>.3?c.oa:'—'],['Observation à la cathode',S.p>.3?c.oc:'—']],st:S.p>.3?['Anode : '+c.oa+' ; cathode : '+c.oc+'.','ok']:['Cliquez sur « Mettre en marche ».','info']}}});
 var TPC=['0 · Nettoyer l’objet à cuivrer (papier abrasif)','1 · Verser la solution de sulfate de cuivre dans le bécher','2 · Plonger plaque de cuivre et objet ; relier + à la plaque, − à l’objet','3 · Brancher le générateur continu : dépôt rougeâtre','4 · Conclure : le cuivrage est une application de l’électrolyse'];
-act({id:'t3c4tp',ch:4,page:68,title:'Tâche 2 (TP) · Cuivrer un objet métallique',desc:'On dépose une couche de cuivre sur un objet métallique par électrolyse.',
+act({id:'t3c4tp',ch:4,page:68,title:'Séance TP · Cuivrer un objet métallique',desc:'On dépose une couche de cuivre sur un objet métallique par électrolyse.',
 in:[{k:'o',l:'Objet à cuivrer',t:'sel',o:[['Clou','Clou'],['Clé','Clé'],['Cuillère','Cuillère']]},{k:'e',l:'Étape du protocole (0 à 4)',min:0,max:4,val:0,step:1},{k:'i',l:'Afficher les ions',t:'tog'}],
 mat:['Plaque de cuivre','Objet métallique (cuillère, clé, clou)','Bécher','Solution de sulfate de cuivre','Générateur continu','Fils, pinces crocodile','Papier abrasif'],
 pre:'Couple Cu²⁺/Cu. L’objet est nettoyé avant l’électrolyse.',
@@ -1121,7 +1121,7 @@ draw:function(S,V){var F=+V.F,a=+V.a,b=+V.b,Sm,m=V.c,s='',f=V.f,sh;
  if(f==='rect')sh=R(500-a*2.5,180-b*2.5,a*5,b*5,'rgba(55,138,221,.5)',EAU,2,2);else if(f==='disque')sh=C(500,180,a*3.5,'rgba(55,138,221,.5)',EAU,2);else sh=R(500-a*2.5,180-a*2.5,a*5,a*5,'rgba(55,138,221,.5)',EAU,2,2);
  s+=sh+T(500,310,'surface S : '+(f==='rect'?a+' cm × '+b+' cm':f==='disque'?'rayon '+a+' mm':'côté '+a+' mm'),{c:'ts'})+T(500,45,'S = '+(m?'?':Sm.toExponential(2).replace('e-',' × 10⁻').replace('+','')+' m²'),{b:1});
  return{svg:s,m:[['F',F+' N'],['S',m?'?':Sm.toExponential(2).replace('e-',' × 10⁻')+' m²'],['p = F / S',m?'?':nf(p,0)+' Pa'],['p en bar',m?'?':fr(p/1e5,2)+' bar']],st:m?['Convertissez S en m² puis calculez p.','info']:['p = '+F+' / '+Sm.toExponential(2).replace('e-',' × 10⁻')+' ≈ '+nf(p,0)+' Pa.','ok']}}});
-act({id:'t3c10p',ch:10,page:156,title:'Tâche 2 (TP) · Profondeur d’un liquide',desc:'Une bouteille percée de quatre trous à des profondeurs différentes : le jet est plus fort en bas.',
+act({id:'t3c10p',ch:10,page:156,title:'Séance TP · Profondeur d’un liquide',desc:'Une bouteille percée de quatre trous à des profondeurs différentes : le jet est plus fort en bas.',
 in:[{k:'n',l:'Trous ouverts',t:'sel',o:[['0','Tous les trous'],['1','Trou 1 (4 cm)'],['2','Trou 2 (9 cm)'],['3','Trou 3 (14 cm)'],['4','Trou 4 (19 cm)']]},{k:'c',l:'Masquer la conclusion',t:'tog'}],
 mat:['Bouteille percée de trous','Règle','Eau','Bassine'],
 pre:'La pression d’un liquide augmente avec la profondeur : p = patm + ρ × g × h.',
@@ -1133,7 +1133,7 @@ draw:function(S,V){var ys=[110,160,210,260],s='<path d="M200 40V310H320V40" styl
   if(on){var hh=y-70,rc=2*Math.sqrt(hh*(330-y)),d='M320 '+y,u;for(u=.05;u<=1.001;u+=.05)d+='L'+(320+rc*u).toFixed(1)+' '+(y+(330-y)*u*u).toFixed(1);s+=PA(d,EAU,4)}});
  s+=T(10,60,'Profondeur · pression',{a:'start',b:1,s:12});ys.forEach(function(y,i){s+=T(10,90+i*30,(i+1)+' : '+(y-70)/10+' cm · '+nf(101325+9800*(y-70)/1000,0)+' Pa',{a:'start',s:11,c:'ts'})});
  return{svg:s,m:[['Profondeurs','4, 9, 14 et 19 cm'],['Jet le plus fort','trou 4 (le plus bas)'],['Pression','augmente avec la profondeur']],st:V.c?['Observez les jets.','info']:['Plus la profondeur augmente, plus la pression et le jet sont importants.','ok']}}});
-act({id:'t3c10v',ch:10,page:157,title:'Tâche 3 (TP) · Volume d’un gaz et pression',desc:'À température constante, quand le volume diminue, la pression augmente (valeurs indicatives, 1 000 hPa pour 25 mL).',
+act({id:'t3c10v',ch:10,page:157,title:'Séance TP · Volume d’un gaz et pression',desc:'À température constante, quand le volume diminue, la pression augmente (valeurs indicatives, 1 000 hPa pour 25 mL).',
 in:[{k:'V',l:'Volume de l’air dans la seringue',min:10,max:30,val:25,step:1,u:'mL'},{k:'m',l:'Afficher les particules',t:'tog',val:true}],
 mat:['Seringue','Manomètre','Tube de liaison'],
 pre:'Variable indépendante : le volume du gaz. Variable dépendante : la pression. Contrôlée : la température. Hypothèse : si le volume diminue, alors la pression augmente.',
@@ -1143,7 +1143,7 @@ draw:function(S,V,t){var v=+V.V,p=25000/v,xp=360-v*10,s=R(60,130,300,60,'url(#gG
  s+=R(xp+12,132,360-xp-12,56,'rgba(239,159,39,.18)',null,0)+(V.m?agit(xp+12,132,360-xp-12,56,t,16,1,EAU):'')+dial(500,150,p,2500);
  s+=T(210,225,'V = '+v+' mL',{b:1})+T(340,300,'p × V ≈ '+nf(p*v,0)+' hPa·mL (constant)',{c:'ts'});
  return{svg:s,m:[['Volume',v+' mL'],['Pression (manomètre)',nf(p,0)+' hPa'],['p × V',nf(p*v,0)]],st:['Volume '+v+' mL : pression '+nf(p,0)+' hPa. Plus V diminue, plus p augmente.','ok']}}});
-act({id:'t3c10T',ch:10,page:155,title:'Tâche 4 · Température d’un gaz et pression',desc:'À volume constant, la pression d’un gaz augmente avec sa température (modèle indicatif).',
+act({id:'t3c10T',ch:10,page:155,title:'Tâche 2 · Température d’un gaz et pression',desc:'À volume constant, la pression d’un gaz augmente avec sa température (modèle indicatif).',
 in:[{k:'T',l:'Température du gaz',min:-20,max:100,val:20,step:5,u:'°C'},{k:'m',l:'Afficher les particules',t:'tog',val:true}],
 mat:['Ballon de baudruche','Eau chaude, eau glacée','Récipient rigide et manomètre'],
 pre:'Facteurs : profondeur d’un liquide, quantité de gaz, volume d’un gaz, température d’un gaz.',
@@ -1195,7 +1195,7 @@ draw:function(S,V){var rho=OB11[V.o][1],rl=LQ11[V.l][1],r=rho/rl,ly=140,top,sus=
  if(V.w){var wl=90*rho/1000,fl=90*Math.min(r,1)*rl/1000,cy=top+hgt/2;s+=k3a(x,cy,x,cy+wl,ROUGE,5)+T(x+10,cy+wl+14,'P',{b:1,f:ROUGE,a:'start'})+(sub?k3a(x,cy,x,cy-fl,VERT,5)+T(x+10,cy-fl-6,'FA',{b:1,f:VERT,a:'start'}):'')}
  var etat=sus?'suspendu (en équilibre)':sink?'coule':'flotte (en équilibre)';
  return{svg:s,m:[['ρ du corps',nf(rho,0)+' kg/m³'],['ρ du liquide',nf(rl,0)+' kg/m³'],['État',etat],['Poussée d’Archimède','verticale, vers le haut']],st:sink?['ρ(corps) > ρ(liquide) : le poids est plus grand que la poussée, le corps coule.','warn']:['Équilibre : P = FA ; même ligne d’action (verticale), sens opposés. Poussée vers le haut.','ok']}}});
-act({id:'t3c11t2',ch:11,page:169,title:'Tâche 2 (TP) · Facteurs de la poussée',desc:'Un corps de poids réel 4 N (volume 100 cm³) est plongé dans un liquide. On lit le poids apparent P′.',
+act({id:'t3c11t2',ch:11,page:169,title:'Séance TP · Facteurs de la poussée',desc:'Un corps de poids réel 4 N (volume 100 cm³) est plongé dans un liquide. On lit le poids apparent P′.',
 in:[{k:'i',l:'Volume immergé',min:0,max:100,val:50,step:10,u:'%'},{k:'l',l:'Liquide',t:'sel',o:opts(LQ11),val:'eau'},{k:'c',l:'Masquer FA',t:'tog'}],
 mat:['Dynamomètre','Corps solide','Bécher d’eau','Sel'],
 pre:'Poids réel P (dans l’air). Poids apparent P′ (dans le fluide). FA = P − P′.',
@@ -1208,7 +1208,7 @@ draw:function(S,V){var rl=LQ11[V.l][1],im=+V.i/100,FA=rl*1e-4*im*10,P=4,Pp=P-FA,
  s+=becher(330,110,200,200,.0)+R(332,ly,196,98,'url(#gWater)',null,0)+L(332,ly,528,ly,'rgba(255,255,255,.85)',2)+L(430,60,430,top,ENC,2)+R(405,60,50,10,GRIS,ENC,2,1.5)+R(395,top,70,70,'#c49a6c',ENC,6,2.5)+T(430,top+40,'corps',{s:11,f:'#fff'})+T(430,345,LQ11[V.l][0],{c:'ts'});
  s+=T(166,250,m?'FA = ?':'FA = P − P′ = '+fr(P,2)+' − '+fr(Pp,2)+' = '+fr(FA,2)+' N',{b:1,f:'var(--ta)',s:13});
  return{svg:s,m:[['Poids réel P','4 N'],['Poids apparent P′',fr(Pp,2)+' N'],['Poussée FA',m?'?':fr(FA,2)+' N'],['Volume immergé Vi',fr(100*im,0)+' cm³']],st:['Vi = '+fr(100*im,0)+' cm³ dans '+LQ11[V.l][0].toLowerCase()+' : FA = '+fr(FA,2)+' N.','ok']}}});
-act({id:'t3c11t3',ch:11,page:172,title:'Tâche 3 · Valeur de la poussée d’Archimède',desc:'FA = ρfluide × Vi × g, avec Vi en m³, ρ en kg/m³ et g = 10 N/kg. Vi se lit sur le niveau du liquide.',
+act({id:'t3c11t3',ch:11,page:172,title:'Tâche 2 · Valeur de la poussée d’Archimède',desc:'FA = ρfluide × Vi × g, avec Vi en m³, ρ en kg/m³ et g = 10 N/kg. Vi se lit sur le niveau du liquide.',
 in:[{k:'v1',l:'Niveau initial du liquide',min:400,max:800,val:600,step:50,u:'mL'},{k:'v2',l:'Niveau final (avec le corps)',min:400,max:900,val:800,step:10,u:'mL'},{k:'l',l:'Liquide',t:'sel',o:opts(LQ11),val:'alc'},{k:'c',l:'Masquer FA',t:'tog'}],
 mat:['Éprouvette ou bécher gradué','Corps flottant','Tableau des masses volumiques'],
 pre:'Principe d’Archimède : la valeur de la poussée est égale au poids du fluide déplacé. 1 mL = 1 cm³ = 10⁻⁶ m³ ; 1 g/cm³ = 1 000 kg/m³.',
