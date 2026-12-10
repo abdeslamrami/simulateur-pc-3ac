@@ -19,7 +19,7 @@ select{padding:7px 8px}
 .ctl input[type=range]{width:100%}
 .cap{font-size:13px;color:var(--ts);margin:14px 0 2px}
 svg{display:block;width:100%;max-width:100%;height:auto}
-svg text.ts{fill:var(--ts);font-size:12px}
+svg text.ts{fill:var(--ts);font-size:calc(12px*var(--ts,1))}
 .mt{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0 10px}
 .m{background:var(--bn);border-radius:8px;padding:10px 12px}
 .m span{font-size:12px;color:var(--ts);display:block}
@@ -174,8 +174,8 @@ html,body{background:#fff!important}
 .qbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 24px}
 #sim{border-radius:12px;border:1px solid var(--bs);background-color:var(--bn);background-image:radial-gradient(rgba(130,128,118,.22) 1px,transparent 1.2px),linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 40%);background-size:20px 20px,100% 100%;box-shadow:inset 0 1px 6px rgba(0,0,0,.06)}
 svg text{font-family:inherit;paint-order:stroke;}
-svg text{fill:var(--tp);font-size:13px}
-svg text.ts{fill:var(--ts);font-size:12px}
+svg text{fill:var(--tp);font-size:calc(13px*var(--ts,1))}
+svg text.ts{fill:var(--ts);font-size:calc(12px*var(--ts,1))}
 .fiche h4{margin:10px 0 2px;font-size:13px;color:var(--ta)}
 .fiche p,.fiche ul{margin:0;font-size:14px}.fiche ul{padding-left:18px}
 .ph{border-left:3px solid var(--ta);padding:4px 10px;margin:8px 0;background:var(--bn);border-radius:0 8px 8px 0}
@@ -275,6 +275,25 @@ svg text:not([style*="fill:#"]){stroke:var(--bg);stroke-width:3px;stroke-linejoi
 .hcard h3{padding-right:28px}.hcard .hp{display:block;margin-top:8px}.hcard .hp small{display:block;margin-top:4px;color:var(--ts);font-weight:400}
 
 /* ===/PRO-CSS=== */
+html.tab{--ts:1.22}
+#proj.xo .pl,#proj.xo #pregc{display:none!important}#proj.xo .pgrid{display:block;max-width:900px;margin:0 auto}#proj.xo .pr{position:static;max-height:none;overflow:visible}
+#proj.xo #pdesc{font-size:clamp(21px,2.1vw,30px);line-height:1.5;color:var(--tp);font-weight:600;max-width:900px;margin:18px auto 10px}
+#proj.xo .c-fiche{font-size:clamp(17px,1.5vw,21px);padding:22px 26px}
+#proj.xo .c-fiche .ch{font-size:13px;margin-bottom:14px}
+#proj.xo .c-fiche input[type=text]{font-size:20px;padding:11px 14px;min-width:200px}
+#proj.xo .c-fiche button{font-size:17px;padding:10px 18px}
+#proj.xo .c-fiche .xch label{font-size:20px;padding:12px 14px;display:flex;gap:10px;align-items:center}
+#proj.xo .c-fiche .xs li{font-size:19px;line-height:1.5}
+#proj.xo .c-fiche .xfb{font-size:18px;font-weight:600}
+html.tab #proj.xo .c-fiche{display:block!important;font-size:clamp(17px,1.9vw,28px)}html.tab #proj.xo .pgrid{grid-template-columns:minmax(0,1fr)!important;padding:14px 5vw;max-width:none!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center}html.tab #proj.xo .c-fiche .ch{font-size:clamp(13px,1.2vw,18px)}html.tab #proj.xo .c-fiche input,html.tab #proj.xo .c-fiche button,html.tab #proj.xo .c-fiche label{font-size:inherit}html.tab #proj.xo .c-fiche input[type=text]{width:min(260px,50%)}
+html.tab #proj.xo .pr{width:min(1100px,100%);margin:auto}html.tab #proj.xo .xs li,html.tab #proj.xo .xfb,html.tab #proj.xo .xnum span,html.tab #proj.xo .xbar button,html.tab #proj.xo .c-fiche .xs,html.tab #proj.xo .c-fiche small,html.tab #proj.xo .c-fiche span{font-size:inherit}html.tab #proj.xo .c-fiche{margin-bottom:0}
+html.tab #pdesc{left:12px;right:calc(342px + 12px);padding:26px 6px 12px!important;max-height:none}html.tab #proj.xo #pdesc{left:0;right:150px;padding:26px 18px 8px!important}@media(max-width:900px){html.tab #pdesc{right:150px}}
+#proj.xf #pregc{display:none!important}
+#proj.xf #pdesc{font-size:clamp(19px,1.7vw,26px);line-height:1.5;color:var(--tp);font-weight:600;margin:20px 0 12px}
+@media(min-width:1000px){#proj.xf #pdesc{width:calc((100% - 18px)*.525)}}
+#proj.xf .c-fiche{font-size:clamp(16px,1.35vw,19px)}
+#proj.xf .c-fiche .xs li{font-size:17px;line-height:1.5}#proj.xf .c-fiche .xch label{font-size:18px}#proj.xf .c-fiche input[type=text]{font-size:18px;padding:9px 12px}#proj.xf .c-fiche button{font-size:16px}
+html.tab #proj.xf .c-fiche{display:block!important;font-size:clamp(15px,1.25vw,20px)}html.tab #proj.xf #pdesc{width:auto;font-size:clamp(17px,1.5vw,24px)}
 </style>
 </head>
 <body>
@@ -302,7 +321,7 @@ svg text:not([style*="fill:#"]){stroke:var(--bg);stroke-width:3px;stroke-linejoi
 <svg id="sim" viewBox="0 0 680 360" role="img" aria-label="Schéma animé de l’expérience"></svg></section>
 </div>
 <div class="pr">
-<section class="card"><h3 class="ch">Réglages</h3><div class="tg" id="pbtns"></div><div class="ctl" id="pctl"></div><div class="tg" id="psim" style="margin:8px 0 0"></div></section>
+<section class="card" id="pregc"><h3 class="ch">Réglages</h3><div class="tg" id="pbtns"></div><div class="ctl" id="pctl"></div><div class="tg" id="psim" style="margin:8px 0 0"></div></section>
 <section class="card c-fiche"><h3 class="ch" id="fichet">Déroulement de la séance</h3><div id="fiche"></div><button type="button" id="bsol" class="mini2"></button><p id="sol" class="desc" style="margin:8px 0 0;white-space:pre-line"></p></section>
 <section class="card"><h3 class="ch">Mesures et observation</h3><div class="mt" id="pmt"></div><div id="pst"></div></section>
 <section class="card fiche c-ret"><h3 class="ch">Je retiens<button id="bcopy" class="mini" type="button">Copier</button></h3><div id="retiens"></div></section>
@@ -354,7 +373,7 @@ function habille(s){
  return SVGDEFS+s}
 
 function fr(x,d){return Number(x).toFixed(d==null?0:d).replace('.',',')}
-function T(x,y,t,o){o=o||{};return '<text x="'+x+'" y="'+y+'" text-anchor="'+(o.a||'middle')+'"'+(o.c?' class="'+o.c+'"':'')+' style="'+(o.s?'font-size:'+o.s+'px;':'')+(o.f?'fill:'+o.f+';':'')+(o.b?'font-weight:700;':'')+'">'+t+'</text>'}
+function T(x,y,t,o){o=o||{};return '<text x="'+x+'" y="'+y+'" text-anchor="'+(o.a||'middle')+'"'+(o.c?' class="'+o.c+'"':'')+' style="'+(o.s?'font-size:calc('+o.s+'px*var(--ts,1));':'')+(o.f?'fill:'+o.f+';':'')+(o.b?'font-weight:700;':'')+'">'+t+'</text>'}
 function R(x,y,w,h,f,s,r,sw){return '<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+Math.max(0,h)+'" rx="'+(r||0)+'" style="fill:'+(f||'none')+';stroke:'+(s||'none')+';stroke-width:'+(sw||1.5)+'"/>'}
 function C(x,y,r,f,s,sw){return '<circle cx="'+x+'" cy="'+y+'" r="'+Math.max(0,r)+'" style="fill:'+(f||'none')+';stroke:'+(s||'none')+';stroke-width:'+(sw||1.5)+'"/>'}
 function L(x1,y1,x2,y2,s,w,dash){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" style="stroke:'+(s||'var(--tp)')+';stroke-width:'+(w||2)+';stroke-linecap:round'+(dash?';stroke-dasharray:'+dash:'')+'"/>'}
@@ -1366,13 +1385,13 @@ function open(a){stop();document.documentElement.classList.add('insim');curId=a.
   else if(i.t==='sel')hc+='<div><label for="in_'+i.k+'">'+esc(i.l)+'</label><select id="in_'+i.k+'" data-k="'+i.k+'" style="width:100%">'+i.o.map(function(o){return '<option value="'+o[0]+'"'+(String(o[0])===V[i.k]?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select></div>';
   else hc+='<div><label for="in_'+i.k+'">'+esc(i.l)+' : <span id="iv_'+i.k+'">'+String(i.val).replace('.',',')+'</span> '+esc(i.u||'')+'</label><input type="range" id="in_'+i.k+'" data-k="'+i.k+'" min="'+i.min+'" max="'+i.max+'" step="'+(i.step||1)+'" value="'+i.val+'"></div>'});
  $('pbtns').innerHTML=hb;$('pbtns').style.display=hb?'flex':'none';$('pctl').innerHTML=hc;$('pctl').style.display=hc?'grid':'none';
- $('psim').innerHTML='<button type="button" id="bpause">Pause</button><button type="button" id="breset">Recommencer</button>';
+ $('psim').innerHTML='<button type="button" id="breset">↺ Recommencer</button>';
  $('pdesc').textContent=(a.exo?(a.q||'')+(a.src?' ('+a.src+')':''):a.desc+(a.page?' (Livret, p. '+a.page+'.)':''))+(a.exo&&/livret écrit/.test(JSON.stringify(a))?'\nRemarque : sur ce schéma du livret, les durées sont écrites en « ms », mais il faut les lire en secondes (s).':'');
  $('pchkl').innerHTML=(a.chk||a.ex||[]).map(function(x){return '<label><input type="checkbox"><span>'+esc(x)+'</span></label>'}).join('');$('pchk').open=false;chkUi();
  $('fiche').innerHTML=a.exo?exoHTML(a):ficheHTML(a);$('retiens').innerHTML=a.exo?'':retHTML(a);if(a.exo)xStep('init');
  $('sol').style.display='none';$('sol').textContent=a.rep||'';$('bsol').textContent='Voir les corrigés (binôme et seul)';
  reset();if(!raf)raf=requestAnimationFrame(frame)}
-function exoUi(a){var x=!!a.exo,cs=document.querySelectorAll('.c-ret'),i;for(i=0;i<cs.length;i++)cs[i].style.display=x?'none':'';
+function exoUi(a){var x=!!a.exo;var pj=document.getElementById('proj');if(pj)pj.classList.toggle('xo',x&&!a.fig);if(pj)pj.classList.toggle('xf',x&&!!a.fig);var cs=document.querySelectorAll('.c-ret'),i;for(i=0;i<cs.length;i++)cs[i].style.display=x?'none':'';
  $('pchk').style.display=x?'none':'';$('bsol').style.display=x?'none':'';$('sol').style.display='none';$('fichet').textContent=x?(a.set==='cons'?'Résolution pas à pas':'À toi de jouer'):'Déroulement de la séance';
  $('pdesc').style.fontWeight=x?'600':'';$('pdesc').style.whiteSpace=x?'pre-line':''}
 function exoHTML(a){var h='';
