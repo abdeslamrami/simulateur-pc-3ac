@@ -930,9 +930,16 @@ ex:['Préciser la transformation réalisée par l’élément.','Identifier l’
 bin:'Chaîne ordinateur – diode laser – fibre optique : transducteur, émetteur, canal ?',seul:'Chaîne microphone – antenne – air : transducteur, émetteur, canal ?',
 rep:'Binôme : transducteur : l’ordinateur (avec son boîtier d’interface) ; émetteur : la diode laser ; canal : la fibre optique.\nSeul : transducteur : le microphone ; émetteur : l’antenne ; canal : l’air.',
 ret:['Chaîne : expéditeur → transducteur → émetteur → canal → récepteur → transducteur → destinataire.','Le canal est adapté au type de signal.'],
-draw:function(S,V,t){var C0=CHN[V.x][1],e=+V.e,m=V.c,s='',i,xs;
- C0.forEach(function(b,i){var x=8+i*95;s+=R(x,140,82,76,BXC[b[2]],ENC,10,i===e?3.5:1.5)+(i===e?R(x-3,137,88,82,'none','var(--ta)',12,2):'')+T(x+41,128,m?'?':b[0],{s:10,c:'ts'})+wrap2(b[1],x+41,174,11)+T(x+41,236,b[2],{s:10,c:'ts'});if(i<6)s+=k3a(x+84,178,x+95,178,GRIS,2)});
- var q=(t/2200)%1,px=8+41+q*6*95;s+=C(px,262,5,ROUGE)+L(49,262,8+41+6*95,262,GRIS,1,'4 4')+T(340,300,'signal en cours de transmission',{c:'ts'});
+draw:function(S,V,t){var C0=CHN[V.x][1],e=+V.e,m=V.c,s='',W=152,H=118,
+  tx=function(x,y,v,sz,gras){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" style="font-size:'+sz+'px;fill:var(--tp);'+(gras?'font-weight:700':'opacity:.8')+'">'+v+'</text>'},
+  pos=function(i){return i<4?[6+i*172,20]:[92+(i-4)*172,184]};
+ C0.forEach(function(b,i){var q=pos(i),x=q[0],y=q[1],cx=x+W/2,li=[''];
+  b[1].split(' ').forEach(function(w){var n=li.length-1;if(!li[n])li[n]=w;else if((li[n]+' '+w).length<=13)li[n]+=' '+w;else li.push(w)});
+  s+=R(x,y,W,H,BXC[b[2]],ENC,12,i===e?3.5:1.5)+(i===e?R(x-4,y-4,W+8,H+8,'none','var(--ta)',15,3):'')
+   +tx(cx,y+24,m?'?':b[0],15)+li.map(function(l,k){return tx(cx,y+(li.length>1?55:66)+k*21,l,17,1)}).join('')+tx(cx,y+104,b[2],15);
+  if(i<6&&i!==3)s+=k3a(x+W+3,y+H/2,x+172-3,y+H/2,GRIS,2.5)});
+ s+=L(598,142,598,161,GRIS,2.5)+L(598,161,168,161,GRIS,2.5)+k3a(168,161,168,180,GRIS,2.5);
+ var q=(t/2200)%1;s+=L(40,325,640,325,GRIS,1,'4 4')+C(40+q*600,325,6,ROUGE)+tx(340,350,'signal en cours de transmission',14);
  var b=C0[e],prev=e>0?C0[e-1][2]:'—',tr=b[0]==='Transducteur'?'transforme un signal '+prev+' en signal '+b[2]:b[0]==='Émetteur'?'envoie le signal '+b[2]:b[0]==='Canal'?'transmet le signal '+b[2]:b[0]==='Récepteur'?'reçoit le signal '+prev:'—';
  return{svg:s,m:[['Rôle',m?'?':b[0]],['Élément',b[1]],['Signal en sortie',b[2]],['Action',m?'?':tr]],st:m?['Cherchez le rôle de chaque élément.','info']:[b[1]+' : '+b[0].toLowerCase()+' — '+tr+'.','ok']}}});
 quiz(6,[
