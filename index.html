@@ -652,8 +652,8 @@ ex:['Identifier les couples Ox/Red.','Écrire les demi-équations d’oxydation 
 bin:'Cu + Ag⁺ : établir l’équation de la réaction.',seul:'Ni + Cu²⁺ : établir l’équation de la réaction.',
 rep:'Binôme : Cu → Cu²⁺ + 2e⁻ ; 2Ag⁺ + 2e⁻ → 2Ag ; Cu + 2Ag⁺ → Cu²⁺ + 2Ag.\nSeul : Ni → Ni²⁺ + 2e⁻ ; Cu²⁺ + 2e⁻ → Cu ; Ni + Cu²⁺ → Ni²⁺ + Cu.',
 ret:['Les électrons captés par l’oxydant sont ceux cédés par le réducteur.','L’équation globale ne contient pas d’électrons.'],
-draw:function(S,V){var r=RXN[V.x],R_=CPL[r[0]],O=CPL[r[1]],E=EQ(R_,O),e=+V.e,s='',y=60;
- function ln(tx,big){s+=T(40,y,tx,{a:'start',s:big?20:15,b:big,f:big?'var(--ta)':'var(--tp)'});y+=big?46:26}
+draw:function(S,V){var r=RXN[V.x],R_=CPL[r[0]],O=CPL[r[1]],E=EQ(R_,O),e=+V.e,s='',y=56;
+ function ln(tx,big){s+=T(40,y,tx,{a:'start',s:big?19:14,b:big,f:big?'var(--ta)':'var(--tp)'});y+=big?38:22}
  s+=T(340,30,rxName(V.x),{b:1,s:16});
  if(e>=1){ln('1. Couples Ox/Red :');ln(sp2(R_,R_.a)+'/'+sp2(R_,R_.b)+'   et   '+sp2(O,O.a)+'/'+sp2(O,O.b),1)}
  if(e>=2){ln('2. Demi-équations :');ln('Oxydation : '+E.ox,1);ln('Réduction : '+E.red,1)}
@@ -1213,7 +1213,7 @@ draw:function(S,V){var rho=OB11[V.o][1],rl=LQ11[V.l][1],r=rho/rl,ly=140,top,sus=
  var yb=top+hgt,dt=Math.max(0,top-ly),db=Math.max(0,yb-ly),sub=db>0;
  if(V.pr&&sub){var lb=12+db*.55,lt=dt>0?12+dt*.55:0,k;s+=k3a(x-20,yb+lb,x-20,yb+2,EAU,3)+k3a(x+20,yb+lb,x+20,yb+2,EAU,3);if(lt)s+=k3a(x-20,top-lt,x-20,top-2,EAU,3)+k3a(x+20,top-lt,x+20,top-2,EAU,3);
   var ym=Math.max(top,ly)+(yb-Math.max(top,ly))/2,ls=12+(ym-ly)*.4;s+=k3a(x-35-ls,ym,x-37,ym,EAU,3)+k3a(x+35+ls,ym,x+37,ym,EAU,3)}
- if(V.w){var wl=90*rho/1000,fl=90*Math.min(r,1)*rl/1000,cy=top+hgt/2;s+=k3a(x,cy,x,cy+wl,ROUGE,5)+T(x+10,cy+wl+14,'P',{b:1,f:ROUGE,a:'start'})+(sub?k3a(x,cy,x,cy-fl,VERT,5)+T(x+10,cy-fl-6,'FA',{b:1,f:VERT,a:'start'}):'')}
+ if(V.w){var wl=90*rho/1000,fl=90*Math.min(r,1)*rl/1000,cy=top+hgt/2,kf=Math.min(1,Math.max(20,336-cy)/wl);wl*=kf;fl*=kf;s+=k3a(x,cy,x,cy+wl,ROUGE,5)+T(x+10,cy+wl+14,'P',{b:1,f:ROUGE,a:'start'})+(sub?k3a(x,cy,x,cy-fl,VERT,5)+T(x+10,cy-fl-6,'FA',{b:1,f:VERT,a:'start'}):'')}
  var etat=sus?'suspendu (en équilibre)':sink?'coule':'flotte (en équilibre)';
  return{svg:s,m:[['ρ du corps',nf(rho,0)+' kg/m³'],['ρ du liquide',nf(rl,0)+' kg/m³'],['État',etat],['Poussée d’Archimède','verticale, vers le haut']],st:sink?['ρ(corps) > ρ(liquide) : le poids est plus grand que la poussée, le corps coule.','warn']:['Équilibre : P = FA ; même ligne d’action (verticale), sens opposés. Poussée vers le haut.','ok']}}});
 act({id:'t3c11t2',ch:11,page:169,title:'Séance TP · Facteurs de la poussée',desc:'Un corps de poids réel 4 N (volume 100 cm³) est plongé dans un liquide. On lit le poids apparent P′.',
@@ -1417,7 +1417,8 @@ function xVerify(){var a=curA(),f=$('fiche'),fb=f.querySelector('.xfb'),ok=false
  fb.textContent=ok?'✓ Bravo, c’est juste !':'✗ Pas tout à fait : regarde la correction.';fb.className='xfb '+(ok?'ok':'ko');xStep('all')}
 function reset(){S={};t=0;if(A.init)A.init(S,V);last=0;draw()}
 function frame(ts){if(!A){raf=null;return}var dt=last?Math.min(50,ts-last):16;last=ts;if(!pause){var d=dt*speed;t+=d;if(A.step)A.step(S,V,d/1000)}if(ts-lastD>33){draw();lastD=ts}raf=requestAnimationFrame(frame)}
-function draw(){if(!A)return;var o=A.draw(S,V,t);$('sim').innerHTML=habille(o.svg);
+function fitTxt(){var sm=$('sim'),vb=sm.viewBox&&sm.viewBox.baseVal;if(!vb||!vb.width)return;var W=vb.width,M=6,av=W-2*M;sm.querySelectorAll('text').forEach(function(t){if(t.closest('defs,symbol,marker,pattern,g[transform]'))return;var b;try{b=t.getBBox()}catch(e){return}if(!b.width||(b.x>=M&&b.x+b.width<=W-M))return;var an=t.getAttribute('text-anchor')||'start';if(an==='start'&&b.x>=M&&b.x+b.width>W-M){var rt=(W-M-b.x)/b.width;if(rt>=.7){t.style.fontSize=(parseFloat(getComputedStyle(t).fontSize)||12)*rt*.99+'px';return}}if(b.width>av){var fs=parseFloat(getComputedStyle(t).fontSize)||12;t.style.fontSize=(fs*av/b.width*.97)+'px';b=t.getBBox()}var dx=b.x<M?M-b.x:(b.x+b.width>W-M?W-M-(b.x+b.width):0);if(dx)t.setAttribute('transform',(t.getAttribute('transform')||'')+' translate('+dx+',0)')})}
+function draw(){if(!A)return;var o=A.draw(S,V,t);$('sim').innerHTML=habille(o.svg);fitTxt();
  $('pmt').parentNode.style.display=((o.m&&o.m.length)||o.st)?'':'none';
  $('pmt').innerHTML=(o.m||[]).map(function(x){return '<div class="m"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>'}).join('');
  var s=o.st,el=$('pst');if(s){var K={ok:['var(--bg2)','var(--tg)'],warn:['var(--bw)','var(--tw)'],bad:['var(--bd)','var(--td)'],info:['var(--bn)','var(--ts)']}[s[1]||'info'];el.textContent=s[0];el.style.background=K[0];el.style.color=K[1];el.style.display=''}else el.style.display='none'}
