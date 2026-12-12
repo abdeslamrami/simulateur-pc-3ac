@@ -1663,4 +1663,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   tk.innerHTML=h}}
  setInterval(upd,200)})();
 </script>
+<style>html.tab .ctl label,html.tab .ctl select,html.tab .mt{font-size:17px}html.tab #pmt{font-size:18px}html.tab #pmt *{line-height:1.4}</style>
+<script>
+/* mode tableau : PagePréc./PageSuiv. (télécommande) ou flèches haut/bas = étape */
+document.addEventListener('keydown',function(e){
+ var d={PageDown:1,PageUp:-1,ArrowDown:1,ArrowUp:-1}[e.key],h=document.documentElement.classList;
+ if(!d||e.altKey||e.ctrlKey||e.metaKey||!(h.contains('tab')||h.contains('pres'))||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ var els=document.querySelectorAll('input[type=range][id^=in_]');
+ for(var i=0;i<els.length;i++){var el=els[i],l=el.parentNode.querySelector('label');
+  if(!l||l.textContent.indexOf('Étape')!==0||!el.offsetParent)continue;
+  e.preventDefault();el.value=+el.value+d*(+el.step||1);el.dispatchEvent(new Event('input',{bubbles:true}));return}
+});
+</script>
 </body></html>
