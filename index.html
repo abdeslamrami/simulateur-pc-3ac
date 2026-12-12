@@ -1651,4 +1651,16 @@ function start(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 
-</script></body></html>
+</script><script>
+/* petits tirets sous le curseur « Étape » : un tiret par étape */
+(function(){function upd(){var els=document.querySelectorAll('input[type=range][id^=in_]');
+ for(var i=0;i<els.length;i++){var el=els[i],lab=el.parentNode&&el.parentNode.querySelector('label');
+  if(!lab||lab.textContent.indexOf('Étape')!==0)continue;
+  var min=+el.min,max=+el.max,v=+el.value,tk=el.nextSibling;
+  if(!tk||tk.className!=='ztk'){tk=document.createElement('div');tk.className='ztk';tk.style.cssText='display:flex;justify-content:space-between;padding:0 7px;margin-top:1px';el.parentNode.insertBefore(tk,el.nextSibling)}
+  var key=min+':'+max+':'+v;if(tk.getAttribute('data-k')===key)continue;tk.setAttribute('data-k',key);
+  var h='';for(var j=min;j<=max;j++)h+='<span style="display:block;width:'+(max-min>14?3:7)+'px;height:4px;border-radius:2px;background:'+(j<=v?'#378ADD':'rgba(120,120,120,.4)')+'"></span>';
+  tk.innerHTML=h}}
+ setInterval(upd,200)})();
+</script>
+</body></html>
