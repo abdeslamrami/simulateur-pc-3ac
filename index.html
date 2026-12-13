@@ -1354,10 +1354,88 @@ exoSet(12,'defi',[
 {t:'Distance d’arrêt d’Amine',q:'Amine roule à 50 km/h, temps de réaction 1 s ; un chien surgit à 22 m ; dF = 14 m. Calculer la distance d’arrêt, en m.',num:{ans:27.9,tol:.15,u:'m'},steps:['v = 50 / 3,6 ≈ 13,9 m/s.','dR = v × tR ≈ 13,9 m (la vitesse ne change pas pendant tR).','dA = 13,9 + 14 ≈ 27,9 m > 22 m : collision.'],rep:'dA ≈ 27,9 m.',src:'Livret, p. 196',fig:FT(['v = 50 km/h ; tR = 1 s','dF = 14 m ; chien à 22 m'])},
 {t:'L’avion',q:'Un avion vole horizontalement en ligne droite à vitesse constante. Les forces (portance, poids, poussée, traînée) se compensent-elles ?',choix:['Oui','Non'],ok:0,steps:['Portance et poids : même ligne d’action, sens opposés, même valeur.','Poussée et traînée : de même.','Vitesse constante : mouvement rectiligne uniforme.'],rep:'Oui : mouvement rectiligne uniforme.',src:'Livret, p. 196',fig:FT(['portance = poids ; poussée = traînée'])}]);
 
+/* ================= Prêt à réussir (TaRL) · Physique-Chimie 3AC ================= */
+(function(){
+function dom(n,l,t,o){chap(n,t,o);Object.assign(CH[CH.length-1],{lbl:l,lab:'Prêt à réussir'})}
+function opt(a,f){return a.map(function(x,i){return [String(i),f(x)]})}
+var ET={k:'e',l:'Étape (0 à 3)',min:0,max:3,val:0,step:1};
+function fr(v){return String(v).replace('.',',')}
+function tache(id,ch,n,page,title,desc,list,lab,draw){
+ act({id:id,ch:ch,page:page,title:'Tâche '+n+' · '+title,desc:desc,in:[{k:'x',l:'Situation',t:'sel',o:opt(list,lab),val:'0'},ET],mat:['Livret « Prêt à réussir »'],pre:'J’étudie l’exemple, je fais comme dans l’exemple, puis en binôme et seul.',
+ ex:['J’observe.','J’avance étape par étape.','Je vérifie ma réponse.'],bin:'Traitez en binôme la situation suivante de la liste.',seul:'Traitez seul la dernière situation de la liste.',rep:'La correction s’affiche à l’étape 3.',ret:[desc],
+ draw:function(S,V){return draw(list[+V.x]||list[0],+V.e)}})}
+function txt(y,s,f,z){return T(340,y,s,{s:z||17,b:1,f:f})}
+dom(101,'M','Masse volumique','Déterminer une masse, un volume ou une masse volumique ; expliquer la flottabilité.');
+dom(102,'C','Modèle moléculaire','Passer du modèle à la formule et équilibrer une équation chimique.');
+dom(103,'E','Électricité','Prévoir le fonctionnement d’un circuit ; distinguer tension continue et alternative.');
+CH.sort(function(a,b){return (b.n>100)-(a.n>100)});
+function P(d,c,w,f){return '<path d="'+d+'" fill="'+(f||'none')+'" stroke="'+(c||'var(--tp)')+'" stroke-width="'+(w||2.5)+'" stroke-linejoin="round"/>'}
+function O(x,y,r,f){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="#333" stroke-width="2"/>'}
+/* masse volumique : [titre, formule littérale, conversion, calcul] */
+var MV=[['Bois de sapin : m = 45 g, V = 100 mL','ρ = m / V','m = 0,045 kg ; V = 0,0001 m³','ρ = 0,045 / 0,0001 = 450 kg/m³'],['Aluminium : m = 0,7 kg, ρ = 2,7 g/cm³ ; V ?','V = m / ρ','m = 700 g','V = 700 / 2,7 ≈ 259 cm³'],['Pétrole : V = 5 cm³, ρ = 0,8 kg/L ; m ?','m = ρ × V','ρ = 0,8 g/cm³','m = 0,8 × 5 = 4 g'],['Cyclohexane : V = 2,5 L, ρ = 779 mg/mL ; m ?','m = ρ × V','ρ = 0,779 kg/L','m = 0,779 × 2,5 ≈ 1,95 kg']];
+tache('r1t1',101,1,5,'Masse, volume ou masse volumique','ρ = m / V ; m = ρ × V ; V = m / ρ.',MV,function(x){return x[0]},function(x,e){var s=txt(35,x[0])+P('M340 70L420 190H260Z')+L(290,145,390,145,'var(--tp)',2)+L(340,145,340,190,'var(--tp)',2)+T(340,128,'m',{s:26,b:1})+T(312,177,'ρ',{s:24,b:1})+T(368,177,'V',{s:24,b:1});
+ if(e>=1)s+=txt(235,'Relation : '+x[1],'var(--ta)');if(e>=2)s+=txt(275,'Conversion : '+x[2]);if(e>=3)s+=txt(320,x[3],'#639922',22);return {svg:s}});
+/* flottabilité : [titre, liquide, ρ liquide, couleur, objet, ρ objet, couleur] */
+var FL=[['Bois dans l’eau','eau',1,'#378ADD','bois',.7,'#b07a3c'],['Pierre dans l’eau','eau',1,'#378ADD','pierre',2.5,'#77736c'],['Plastique dans l’eau','eau',1,'#378ADD','plastique',.9,'#e05c9a'],['Fer dans l’eau','eau',1,'#378ADD','fer',7.8,'#8d949e'],['Huile et eau colorée','eau colorée',1.01,'#e8d23c','huile',.9,'#d9a521'],['Miel et eau colorée','eau colorée',1.01,'#e8d23c','miel',1.42,'#b96a12'],['Pièce dans l’eau','eau',1,'#378ADD','pièce',7.8,'#c9a227'],['Pièce dans le mercure','mercure',13.6,'#9aa3ad','pièce',7.8,'#c9a227']];
+tache('r1t2',101,2,7,'Flottabilité d’un corps','Un corps flotte si sa masse volumique est inférieure à celle du liquide ; sinon il coule.',FL,function(x){return x[0]},function(x,e){var f=x[5]<x[2],y=e<3?75:f?118:232,s=txt(30,x[0])+R(122,120,156,128,x[3],'none',0,0).replace('<rect','<rect opacity="0.45"')+P('M120 70V250H280V70')+O(200,y,20,x[6])+T(200,275,x[1],{s:14,b:1});
+ if(e>=1)s+=T(320,110,'ρ '+x[4]+' = '+fr(x[5])+' g/cm³',{a:'start',s:18,b:1})+T(320,140,'ρ '+x[1]+' = '+fr(x[2])+' g/cm³',{a:'start',s:18,b:1});
+ if(e>=2)s+=T(320,185,fr(x[5])+(f?' < ':' > ')+fr(x[2]),{a:'start',s:22,b:1,f:'var(--ta)'});if(e>=3)s+=T(320,235,f?'Le corps flotte.':'Le corps coule.',{a:'start',s:22,b:1,f:'#639922'});return {svg:s}});
+/* molécules : atomes C, O, H, N */
+var AC={C:'#222',O:'#d9363e',H:'#f4f4f4',N:'#2f8fe0'},AN={C:'carbone',O:'oxygène',H:'hydrogène',N:'azote'};
+function mol(a,cx,cy){var n=a.length,s='';a.split('').forEach(function(t,i){s+=O(cx+(i-(n-1)/2)*24,cy,14,AC[t])});return s}
+function compte(a){var c={};a.split('').forEach(function(t){c[t]=(c[t]||0)+1});return c}
+var MO=[['Eau','HOH','H₂O'],['Dioxyde de carbone','OCO','CO₂'],['Diazote','NN','N₂'],['Monoxyde de carbone','CO','CO'],['Dioxygène','OO','O₂'],['Méthane','HHCHH','CH₄'],['Dihydrogène','HH','H₂'],['Ammoniac','HHNH','NH₃']];
+tache('r2t1',102,1,14,'Du modèle à la formule','Chaque couleur est un atome ; l’indice indique le nombre d’atomes.',MO,function(x){return x[0]},function(x,e){var c=compte(x[1]),k=Object.keys(c),s=txt(35,x[0])+mol(x[1],340,110);
+ if(e>=1)k.forEach(function(t,i){s+=O(250,165+i*34,11,AC[t])+T(272,171+i*34,AN[t]+(e>=2?' : '+c[t]:''),{a:'start',s:18,b:1})});if(e>=3)s+=txt(325,'Formule : '+x[2],'#639922',24);return {svg:s}});
+/* équations : [titre, réactifs, produits] ; chaque terme = [coefficient, modèle, formule] */
+var EQ=[['Carbone + dioxygène',[[1,'C','C'],[1,'OO','O₂']],[[1,'OCO','CO₂']]],['Carbone + dioxygène → monoxyde',[[2,'C','C'],[1,'OO','O₂']],[[2,'CO','CO']]],['Dihydrogène + dioxygène',[[2,'HH','H₂'],[1,'OO','O₂']],[[2,'HOH','H₂O']]],['Décomposition de l’eau oxygénée',[[2,'HOOH','H₂O₂']],[[2,'HOH','H₂O'],[1,'OO','O₂']]]];
+function eq(x,co){return [1,2].map(function(i){return x[i].map(function(t){return (co&&t[0]>1?t[0]+' ':'')+t[2]}).join(' + ')}).join('  →  ')}
+tache('r2t2',102,2,16,'Équilibrer une équation','On ajuste les coefficients pour avoir autant d’atomes de chaque type des deux côtés.',EQ,function(x){return x[0]},function(x,e){var s=txt(30,x[0]),n=[{},{}];
+ [1,2].forEach(function(i){var list=[];x[i].forEach(function(t){var q=e>=2?t[0]:1;for(var j=0;j<q;j++)list.push(t[1]);compte(t[1]);t[1].split('').forEach(function(a){n[i-1][a]=(n[i-1][a]||0)+q})});list.forEach(function(m,j){s+=mol(m,i===1?170:510,75+j*34)})});
+ s+=T(340,100,'→',{s:34,b:1})+txt(230,eq(x,e>=2),null,22);if(e>=1)s+=txt(275,Object.keys(n[0]).map(function(a){return AN[a]+' : '+n[0][a]+' | '+n[1][a]}).join('     '),'var(--ta)');
+ if(e>=3)s+=txt(325,'Équation équilibrée : les atomes sont conservés.','#639922');return {svg:s}});
+/* circuits : fils, dipôles [x,y,type,nom,vertical], situations [libellé, noms en fonctionnement] */
+function dp(d,on){var x=d[0],y=d[1],t=d[2],s;if(t==='K')s=R(x-18,y-12,36,24,'var(--bg)','none',0,0)+O(x-15,y,3,'var(--tp)')+O(x+15,y,3,'var(--tp)')+(on?L(x-15,y,x+15,y,'var(--tp)',3):L(x-15,y,x+10,y-18,'var(--tp)',3));
+ else if(t==='P')return R(x-9,y-22,18,44,'var(--bg)','none',0,0)+L(x-7,y-20,x-7,y+20,'var(--tp)',2.5)+L(x+7,y-10,x+7,y+10,'var(--tp)',7)+T(x-22,y-12,'+',{s:18,b:1})+T(x+22,y-12,'−',{s:18,b:1});
+ else if(t==='D')s=O(x,y,19,on?'#7ed957':'var(--bg)')+P('M'+(x-8)+' '+(y-9)+'H'+(x+8)+'L'+x+' '+(y+8)+'Z','var(--tp)',2)+L(x-9,y+9,x+9,y+9,'var(--tp)',3);
+ else{s=O(x,y,19,on?'#ffd84d':'var(--bg)');if(t==='L')s+=L(x-13,y-13,x+13,y+13,'var(--tp)',2.5)+L(x-13,y+13,x+13,y-13,'var(--tp)',2.5);else s+=T(x,y+6,'M',{s:18,b:1})}
+ if(d[4]&&t==='K')s='<g transform="rotate(90 '+x+' '+y+')">'+s+'</g>';return s+T(x+(d[4]?36:0),y+(d[4]?5:38),d[3],{s:14,b:1})}
+var CI=[
+['Série : L1, L2 et K','M110 70H570V270H110Z',[[220,70,'P',''],[570,170,'K','K',1],[220,270,'L','L1'],[420,270,'L','L2']],[['K fermé','K L1 L2'],['L1 grillée (K fermé)','K'],['L2 grillée (K fermé)','K'],['K ouvert','']]],
+['Deux lampes en dérivation, K avec L1','M110 70H570V270H110ZM110 170H570',[[340,70,'P',''],[230,170,'L','L1'],[440,170,'K','K'],[340,270,'L','L2']],[['L2 grillée, K fermé','K L1'],['L1 grillée, K fermé','K L2'],['K fermé','K L1 L2'],['K ouvert','L2']]],
+['K1 principal, K2 avec L2','M110 70H570V270H110ZM350 70V270',[[110,170,'P','',1],[220,70,'K','K1'],[350,170,'L','L1',1],[570,130,'K','K2',1],[570,215,'L','L2',1]],[['K1 et K2 fermés','K1 K2 L1 L2'],['K1 fermé, K2 ouvert','K1 L1'],['K1 ouvert, K2 fermé','K2'],['K1 et K2 fermés, L1 grillée','K1 K2 L2']]],
+['Moteur, K1, K2 et deux lampes','M110 70H570V270H110ZM330 70V270',[[110,170,'P','',1],[220,70,'K','K1'],[330,170,'M','',1],[440,70,'K','K2'],[570,170,'L','L2',1],[450,270,'L','L1']],[['K1 et K2 fermés','K1 K2 M L1 L2'],['K1 fermé, K2 ouvert','K1 M'],['K1 ouvert, K2 fermé','K2'],['K1 et K2 fermés, L1 grillée','K1 K2 M']]]];
+tache('r3t1',103,1,23,'Fonctionnement d’un circuit','Un dipôle fonctionne s’il est dans une boucle fermée contenant le générateur.',CI,function(x){return x[0]},function(x,e){var k=x[3][e-1],on=k?k[1].split(' '):[];
+ var s=txt(30,x[0])+P(x[1]);x[2].forEach(function(d){var nom=d[3]||d[2];s+=dp(d,on.indexOf(nom)>=0)});
+ var fct=on.filter(function(n){return n&&n[0]!=='K'});s+=txt(325,k?k[0]+' → '+(fct.length?'fonctionne : '+fct.join(', '):'rien ne fonctionne'):'Prévoir ce qui fonctionne dans chaque situation.',k?'#639922':'var(--ta)');return {svg:s}});
+ACT[ACT.length-1].in[1]={k:'e',l:'Étape (0 à 4)',min:0,max:4,val:0,step:1};
+/* oscillogrammes : [titre, V/div, temps/div, unité, amplitude en div, période en div] ; période 0 = continue */
+var OS=[['Exemple (p. 25)',2,5,'ms',3,2],['Exercice 1 (p. 25)',1,2,'ms',2.5,3.33],['Binôme (p. 26)',2,10,'ms',2,.8],['Seul (p. 26)',2,2,'ms',3,6],['Consolidation 1',2,1,'ms',1.5,1],['Consolidation 2',.5,.9,'ms',3,10],['Tension continue',1,0,'ms',1.5,0]];
+function r2(v){return fr(Math.round(v*100)/100)}
+tache('r3t2',103,2,25,'Tension continue ou alternative','Um = nombre de divisions × sensibilité ; T = divisions × balayage ; f = 1/T ; Ueff = Um/√2.',OS,function(x){return x[0]},function(x,e){var s='',i,X=40,Y=30,c=30,d='';for(i=0;i<=10;i++)s+=L(X+i*c,Y,X+i*c,Y+240,'#7aa874',i===5?2:1);for(i=0;i<=8;i++)s+=L(X,Y+i*c,X+300,Y+i*c,'#7aa874',i===4?2:1);
+ for(i=0;i<=300;i+=2){var y=x[5]?150-x[4]*c*Math.sin(2*Math.PI*i/(x[5]*c)):150-x[4]*c;d+=(i?'L':'M')+(X+i)+' '+y.toFixed(1)}
+ s+=P(d,'#d9363e',3)+T(190,295,fr(x[1])+' V/div'+(x[2]?' · '+fr(x[2])+' '+x[3]+'/div':''),{s:15,b:1});var um=x[4]*x[1],tp=x[5]*x[2];
+ function lg(y,t,f){return T(370,y,t,{a:'start',s:18,b:1,f:f})}
+ if(e>=1)s+=lg(80,x[5]?'Alternative sinusoïdale':'Tension continue','var(--ta)');
+ if(e>=2)s+=lg(125,(x[5]?'Um = ':'U = ')+fr(x[4])+' × '+fr(x[1])+' = '+r2(um)+' V');
+ if(e>=3&&x[5])s+=lg(165,'T = '+r2(tp)+' ms')+lg(205,'f = 1/T ≈ '+Math.round(1000/tp)+' Hz')+lg(245,'Ueff ≈ '+r2(um/Math.SQRT2)+' V','#639922');return {svg:s}});
+/* consolidation, tests, défis */
+function q(t,a,rep){return {t:t,q:a,steps:[rep],rep:rep}}
+exoSet(101,'cons',[q('Consolidation','Pépite : m = 15 g, V = 5 cm³. Calculer ρ en kg/m³.','3000 kg/m³'),q('Consolidation','50 L d’eau, ρ = 1000 kg/m³. Masse ?','50 kg'),q('Consolidation','157,8 g d’éthanol, ρ = 789 kg/m³. Volume en mL ?','200 mL'),q('Consolidation','Œuf (1,05 g/cm³) dans l’eau douce (1) puis salée (1,2) : flotte ou coule ?','coule dans l’eau douce ; flotte dans l’eau salée'),q('Consolidation','Essence (0,75) et sirop (1,3) versés dans du liquide vaisselle (1,05) : flottent ou coulent ?','essence flotte ; sirop coule'),q('Test','Diamant : m = 14,67 g, ρ = 3,517 kg/L. Volume en mL ?','V ≈ 4,17 mL'),q('Test','Billes d’or (19,3) et de fer (7,8) dans le mercure (13,6 g/cm³) ?','l’or coule ; le fer flotte')]);
+exoSet(101,'defi',[q('Défi 1','Huile : m = 24 g, V = 30 cm³. ρ en kg/m³ ? Masse d’un litre ? Volume de 500 g ?','800 kg/m³ ; 800 g ; 625 cm³'),q('Défi 2','Plomb (11,34), PP (0,96), liège (0,24) dans l’eau : qui coule ? Positions 1 (très émergé), 2 (presque immergé), 3 (au fond) ?','le plomb coule ; liège en 1, PP en 2, plomb en 3')]);
+exoSet(102,'cons',[q('Consolidation','Modèle N lié à deux O : formule ? Modèle du monoxyde d’azote NO ?','NO₂ ; une boule bleue et une rouge'),q('Consolidation','Formule de l’ammoniac (un N, trois H) ? Atomes de l’eau oxygénée H₂O₂ ?','NH₃ ; 2 H et 2 O'),q('Consolidation','Équilibrer : CH₄ + O₂ → CO₂ + H₂O','CH₄ + 2 O₂ → CO₂ + 2 H₂O'),q('Consolidation','Équilibrer : H₂O → H₂ + O₂','2 H₂O → 2 H₂ + O₂'),q('Test','Formule du cyanure d’hydrogène (H, C, N) ? Modèle de l’ozone O₃ ?','HCN ; trois boules rouges'),q('Test','Équilibrer : N₂ + O₂ → NO','N₂ + O₂ → 2 NO')]);
+exoSet(102,'defi',[q('Défi 1','Associer : modèles de CH₄ et CO₂ à leur formule ; dessiner H₂ et N₂.','CH₄ ; CO₂ ; deux boules blanches ; deux boules bleues'),q('Défi 2','Associer eau, monoxyde de carbone, diazote, dioxyde de carbone à leurs formules.','H₂O ; CO ; N₂ ; CO₂'),q('Défi 3','Équilibrer : C₄H₁₀ + O₂ → CO₂ + H₂O','2 C₄H₁₀ + 13 O₂ → 8 CO₂ + 10 H₂O')]);
+exoSet(103,'cons',[q('Consolidation','Livret p. 27 : L1 et K1 en série avec (L2, moteur + K2, L3 en dérivation). Que se passe-t-il si L2 grille, si K1 est ouvert, si L1 grille ?','L2 grillée : L1 et L3 fonctionnent, moteur seulement si K2 est fermé ; K1 ouvert ou L1 grillée : rien'),q('Consolidation','Livret p. 27 : K, lampe, puis moteur et DEL en dérivation. K fermé ; K ouvert ; moteur en panne ; pile inversée ?','tout ; rien ; lampe et DEL ; lampe et moteur'),q('Test','L1 en série avec L2 et L3 en dérivation : L1 grillée ? L2 grillée ? L3 grillée ?','rien ; L1 et L3 ; L1 et L2'),q('Test','Oscillogramme p. 29 : 10 V/div, 0,2 s/div. Um, T et f de la tension alternative ? (lecture approchée)','Um ≈ 6 V ; T = 0,8 s ; f = 1,25 Hz ; Ueff ≈ 4,2 V')]);
+exoSet(103,'defi',[q('Défi 1','DEL, interrupteur, puis lampe et moteur en dérivation. K fermé ; K ouvert ; lampe dévissée ; pile inversée ?','tout ; rien ; moteur et DEL ; rien (la DEL bloque)'),q('Défi 2','Oscillogramme p. 30 : 0,5 V/div, 0,005 s/div. Um, T et f ? (lecture approchée)','Um ≈ 1,8 V ; T ≈ 0,022 s ; f ≈ 45 Hz ; Ueff ≈ 1,3 V')]);
+quiz(101,[['La masse volumique est…','ρ = m / V','ρ = V / m','ρ = m × V','Masse par unité de volume.'],['1 g/cm³ = …','1000 kg/m³','100 kg/m³','1 kg/m³','Eau.'],['Un corps flotte si…','ρ corps < ρ liquide','ρ corps > ρ liquide','il est petit','On compare les ρ.'],['ρ = 0,8 g/cm³ dans l’eau : il…','flotte','coule','se dissout','0,8 < 1.']]);
+quiz(102,[['La formule de l’eau est…','H₂O','HO₂','H₂O₂','2 H et 1 O.'],['Lors d’une réaction, les atomes…','se conservent','disparaissent','se créent','On équilibre.'],['Pour équilibrer on change…','les coefficients','les indices','les atomes','Les indices définissent la molécule.'],['CH₄ contient…','5 atomes','4 atomes','2 atomes','1 C et 4 H.']]);
+quiz(103,[['Lampes en série : si l’une grille…','les autres s’éteignent','les autres brillent','rien ne change','Circuit ouvert.'],['Une tension continue donne sur l’écran…','une droite horizontale','une sinusoïde','un point qui disparaît','Valeur constante.'],['La fréquence vaut…','1 / T','T × 2','Um / √2','En hertz.'],['Ueff = …','Um / √2','Um × 2','Um / 2','Tension efficace.']]);
+})();
+
 (function(){
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-var GR=[['Période 1','Matière : structure et transformations','Les ions et les réactions d’oxydoréduction.',1,2],
+var GR=[['Prêt à réussir','Activités de début d’année','Remise à niveau : masse volumique, modèle moléculaire, électricité.',101,103,'PR'],['Période 1','Matière : structure et transformations','Les ions et les réactions d’oxydoréduction.',1,2],
  ['Période 2','Matière : structure et transformations','Les piles et l’électrolyse.',3,4],
  ['Période 3','Signaux et information','Les signaux et la transmission de l’information.',5,6],
  ['Période 4','Électricité','Résistance, puissance et énergie électriques.',7,9],
@@ -1367,13 +1445,13 @@ function items(c){return ACT.filter(function(a){return a.ch===+c})}
 function xitems(c,s){return EXO.filter(function(a){return a.ch===+c&&a.set===s})}
 function allA(){return ACT.concat(EXO)}
 function byId(id){return allA().filter(function(a){return a.id===id})[0]}
-function CHn(c){return CH[+c-1]}
+function CHn(c){return CH.filter(function(x){return x.n===+c})[0]}
 function ats(){return CH.map(function(c){return String(c.n)})}
 function seq(){var r=[];CH.forEach(function(c){r=r.concat(items(c.n),xitems(c.n,'cons'),xitems(c.n,'defi'))});return r}
-function num(c){return +c}
-function lab(c){return 'Chapitre '+num(c)}
+function num(c){var h=CHn(c);return h&&h.lbl?h.lbl:+c}
+function lab(c){var h=CHn(c);return h&&h.lab?h.lab:'Chapitre '+num(c)}
 function perOf(n){for(var i=0;i<GR.length;i++)if(n>=GR[i][3]&&n<=GR[i][4])return i;return 0}
-function nav(){var pc=cur?perOf(+cur):-1;$('atnav').innerHTML=CH.map(function(c){var pi=perOf(c.n),g=GR[pi],h='';if(g[3]===c.n)h='<button type="button" class="grp p'+pi+(pi===pc?' on':'')+'" data-per="'+pi+'" title="'+g[0]+' : '+esc(g[2])+' (ouvrir le chapitre '+g[3]+')"><span class="pl-f">'+g[0]+'</span><span class="pl-s">P'+(pi+1)+'</span></button>';return h+'<button class="pp p'+pi+(String(c.n)===cur?' on':'')+'" data-at="'+c.n+'" title="'+lab(c.n)+' : '+esc(c.title)+'"'+(String(c.n)===cur?' aria-current="page"':'')+'>'+num(c.n)+'</button>'}).join('');var o=$('atnav').querySelector('button[data-at].on');if(o)try{o.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}}
+function nav(){var pc=cur?perOf(+cur):-1;$('atnav').innerHTML=CH.map(function(c){var pi=perOf(c.n),g=GR[pi],h='';if(g[3]===c.n)h='<button type="button" class="grp p'+pi+(pi===pc?' on':'')+'" data-per="'+pi+'" title="'+g[0]+' : '+esc(g[2])+' (ouvrir le chapitre '+g[3]+')"><span class="pl-f">'+g[0]+'</span><span class="pl-s">'+(g[5]||'P'+pi)+'</span></button>';return h+'<button class="pp p'+pi+(String(c.n)===cur?' on':'')+'" data-at="'+c.n+'" title="'+lab(c.n)+' : '+esc(c.title)+'"'+(String(c.n)===cur?' aria-current="page"':'')+'>'+num(c.n)+'</button>'}).join('');var o=$('atnav').querySelector('button[data-at].on');if(o)try{o.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}}
 function stop(){document.documentElement.classList.remove('insim');A=null;if(raf){cancelAnimationFrame(raf);raf=null}}
 function hash(h){try{history.replaceState(null,'','#'+h)}catch(e){}}
 function best(c){try{var v=localStorage.getItem('pc3ac-q2-'+c);return v?' · '+v+' %':''}catch(e){return ''}}
@@ -1464,10 +1542,11 @@ function qValidate(){var s=qState;if(!s||s.done)return;var miss=s.qs.filter(func
  s.done=true;var r=sc/s.qs.length;$('qres2').innerHTML='<p class="qscore">Score : '+sc+' / '+s.qs.length+' — '+(r===1?'Excellent !':r>=.8?'Très bien.':r>=.5?'À consolider : revoyez les simulations.':'Remédiation nécessaire : reprenez le chapitre.')+(r<1?' Les questions manquées sont gardées dans « Réviser mes erreurs ».':'')+'</p>';
  $('qval').style.display='none';$('qre').style.display='';try{if(s.mode==='rand'||s.mode==='all'){var k2='pc3ac-q2-'+s.c,p=Math.round(100*r);if(p>=+(localStorage.getItem(k2)||0))localStorage.setItem(k2,p)}}catch(e){}subnav()}
 /* ===== Navigation ===== */
-function mvUi(){var q=seq(),i=q.findIndex(function(x){return x.id===curId}),c=+cur;$('mvP0').disabled=!cur||i===0;$('mvA0').disabled=c<=1;$('mvP1').disabled=!!cur&&i===q.length-1;$('mvA1').disabled=c>=CH.length}
-function mvGo(k){window.scrollTo(0,0);if(!cur){if(k==='P1'||k==='A1')openAt(1);return}var c=+cur;
- if(k==='A0'){if(c>1)openAt(c-1);return}if(k==='A1'){if(c<CH.length)openAt(c+1);return}
- if(curId==='quiz-'+cur){if(k==='P0'){var it=items(cur);openAt(c,it[it.length-1].id)}else if(c<CH.length)openAt(c+1);return}
+function ci(){for(var i=0;i<CH.length;i++)if(CH[i].n===+cur)return i;return -1}
+function mvUi(){var q=seq(),i=q.findIndex(function(x){return x.id===curId}),k=cur?ci():-1;$('mvP0').disabled=!cur||i===0;$('mvA0').disabled=k<=0;$('mvP1').disabled=!!cur&&i===q.length-1;$('mvA1').disabled=k>=CH.length-1}
+function mvGo(k){window.scrollTo(0,0);if(!cur){if(k==='P1'||k==='A1')openAt(CH[0].n);return}var c=+cur,ix=ci();
+ if(k==='A0'){if(ix>0)openAt(CH[ix-1].n);return}if(k==='A1'){if(ix<CH.length-1)openAt(CH[ix+1].n);return}
+ if(curId==='quiz-'+cur){if(k==='P0'){var it=items(cur);openAt(c,it[it.length-1].id)}else if(ix<CH.length-1)openAt(CH[ix+1].n);return}
  var q=seq(),i=q.findIndex(function(x){return x.id===curId})+(k==='P0'?-1:1);if(q[i])openAt(q[i].ch,q[i].id)}
 function material(c){var r=[];items(c).forEach(function(a){a.mat.forEach(function(m){if(r.indexOf(m)<0)r.push(m)})});return r}
 function buildPrint(c){var keep=curId,box=$('printarea');
@@ -1674,5 +1753,15 @@ document.addEventListener('keydown',function(e){
   if(!l||l.textContent.indexOf('Étape')!==0||!el.offsetParent)continue;
   e.preventDefault();el.value=+el.value+d*(+el.step||1);el.dispatchEvent(new Event('input',{bubbles:true}));return}
 });
+</script>
+<style>/* plein écran : fond opaque et sans effets de flou (évite l’écran noir) */
+html:fullscreen,html:fullscreen body,html::backdrop{background:var(--bg)!important}
+html.tab,html.tab body{background:var(--bg);scroll-behavior:auto}
+html.tab *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style>
+<script>
+/* force le navigateur à redessiner après le passage en plein écran */
+document.addEventListener('fullscreenchange',function(){[60,400,1000].forEach(function(ms){setTimeout(function(){
+ var b=document.body;b.style.transform='translateZ(0)';void b.offsetHeight;
+ requestAnimationFrame(function(){b.style.transform='';window.dispatchEvent(new Event('resize'))})},ms)})});
 </script>
 </body></html>
