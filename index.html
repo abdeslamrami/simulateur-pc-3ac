@@ -83,7 +83,7 @@ main{max-width:1180px!important}
 #pserbox .cap{display:none}
 #pser{border:1px solid #3a3936;border-top:22px solid #2c2b29;position:relative;color:#C0DD97}
 .ser-head{font:11px ui-monospace,Menlo,Consolas,monospace;color:#9a9890;margin:0 0 -22px;position:relative;z-index:1;padding:4px 12px;height:22px;box-sizing:border-box}
-.p0{--pc:210}.p1{--pc:150}.p2{--pc:35}.p3{--pc:280}.p4{--pc:350}
+.p0{--pc:210}.p1{--pc:150}.p2{--pc:35}.p3{--pc:280}.p4{--pc:350}.p5{--pc:190}
 .atnav .grp{flex:none;min-width:0;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--tp);margin:0 4px 0 10px;padding:4px 9px;border:0;border-radius:999px;cursor:pointer;background:hsla(var(--pc),70%,50%,.18)}
 .atnav .grp:hover{background:hsla(var(--pc),70%,50%,.32)}
 .atnav .grp.on{background:hsl(var(--pc),60%,42%);color:#fff}
@@ -1280,8 +1280,19 @@ exoSet(11,'defi',[
 
 /* ================= Chapitre 12 · Forces et mouvement ================= */
 chap(12,'Forces et mouvement','Déterminer la nature d’un mouvement avec un graphique vitesse-temps ou avec les forces, et calculer une distance d’arrêt.');
-function voit3(x,y,c){return '<g filter="url(#sh)">'+R(x-34,y-20,68,18,c||ROUGE,ENC,5,2)+R(x-20,y-36,40,18,c||ROUGE,ENC,5,2)+R(x-14,y-33,28,12,'rgba(220,240,255,.9)',null,2)+'</g>'+C(x-20,y,9,'#2b2a28','#111',1)+C(x+20,y,9,'#2b2a28','#111',1)+C(x-20,y,3,'#c9c7bf')+C(x+20,y,3,'#c9c7bf')}
-var VT={voit:['Voiture-jouet',[[0,0],[4,8],[10,8]]],auto:['Automobile',[[0,0],[10,20],[30,20],[40,10],[50,10]]],moto:['Moto',[[0,0],[5,15],[10,15],[15,25]]],velo:['Cycliste',[[0,0],[5,4],[10,4],[15,8],[25,8]]]};
+/* véhicules réalistes : voiture, voiture-jouet, moto, vélo ; (x, y) = axe des roues */
+function voit3(x,y,c,type){c=c||ROUGE;
+ function F(d,f,st,w){return '<path d="'+d+'" fill="'+(f||'none')+'" stroke="'+(st||'#26292e')+'" stroke-width="'+(w===undefined?2:w)+'" stroke-linejoin="round" stroke-linecap="round"/>'}
+ function O(a,b,r,f,st,w){return '<circle cx="'+a+'" cy="'+b+'" r="'+r+'" fill="'+f+'" stroke="'+(st||'none')+'" stroke-width="'+(w||0)+'"/>'}
+ function roue(a,r){return O(a,0,r,'#23252a','#111',1)+O(a,0,r*.55,'#cfd3d8')+F('M'+(a-r*.5)+' 0H'+(a+r*.5)+'M'+a+' '+(-r*.5)+'V'+(r*.5),null,'#6b7078',1.5)+O(a,0,2,'#44484f')}
+ function rayons(a,r){var t=O(a,0,r,'none','#23252a',3),k;for(k=0;k<4;k++){var u=k*Math.PI/4;t+=F('M'+(a-r*Math.cos(u))+' '+(-r*Math.sin(u))+'L'+(a+r*Math.cos(u))+' '+(r*Math.sin(u)),null,'#9aa0a8',1)}return t}
+ var s;
+ if(type==='velo')s=rayons(-22,13)+rayons(22,13)+F('M-22 0L-8 -22H14L2 0ZM2 0L-11 -27M14 -22L22 0M14 -22L11 -30H19',null,c,3)+F('M-17 -28H-5',null,'#26292e',4)+F('M-10 -30L2 -48L12 -34M2 -48L-2 -24L4 -4',null,'#34495e',5)+O(9,-53,7,'#e8b088','#8a5a3b',1.5)+F('M2 -57Q9 -66 17 -55Z',c);
+ else if(type==='moto')s=roue(-24,11)+roue(24,11)+F('M-36 -16Q-24 -26 -8 -18H4Q14 -32 22 -22L26 -12L12 -6H-12L-22 -14Z',c)+F('M-24 -20H-4',null,'#1d1f23',5)+F('M24 0L14 -30H22',null,'#4a4f57',3.5)+F('M-6 -6H12V3H-6Z','#8d949e')+F('M-12 -22L-2 -42L14 -30M-12 -22L2 -20L-2 -4',null,'#34495e',6)+O(3,-49,8,c,'#26292e',2)+F('M5 -52H11V-47H5Z','#bfe3f7',null,1);
+ else if(type==='voit')s=F('M-30 -4Q-34 -20 -20 -21L-12 -36Q0 -42 14 -36L22 -21Q34 -20 31 -4Z',c)+F('M-9 -22L-5 -33H2V-22ZM6 -22V-33H11L16 -22Z','#dff1fc',null,1.5)+roue(-18,10)+roue(18,10)+F('M-2 -40V-48',null,'#26292e',2)+O(-2,-49,3,'#f2c94c');
+ else s=F('M-42 -2V-13Q-41 -19 -30 -20L-18 -32Q-14 -35 -6 -35H10Q17 -35 22 -30L32 -20Q43 -18 43 -10V-2Z',c)+F('M-15 -21L-7 -31H1V-21ZM5 -21V-31H12Q17 -30 23 -21Z','#cfe9fb',null,1.5)+F('M3 -20V-4M-7 -15H-1M8 -15H14',null,'rgba(0,0,0,.45)',1.5)+F('M37 -15H42',null,'#ffe27a',4)+F('M-41 -14H-37',null,'#ff5a4d',4)+roue(-25,9)+roue(25,9);
+ return '<g filter="url(#sh)" transform="translate('+x+' '+y+')">'+s+'</g>'}
+ var VT={voit:['Voiture-jouet',[[0,0],[4,8],[10,8]]],auto:['Automobile',[[0,0],[10,20],[30,20],[40,10],[50,10]]],moto:['Moto',[[0,0],[5,15],[10,15],[15,25]]],velo:['Cycliste',[[0,0],[5,4],[10,4],[15,8],[25,8]]]};
 function vAt(P,t){for(var i=1;i<P.length;i++)if(t<=P[i][0])return P[i-1][1]+(P[i][1]-P[i-1][1])*(t-P[i-1][0])/(P[i][0]-P[i-1][0]);return P[P.length-1][1]}
 function dAt(P,t){var d=0,i,a,b,tt;for(i=1;i<P.length;i++){a=P[i-1][0];b=Math.min(t,P[i][0]);if(b<=a)break;d+=(vAt(P,a)+vAt(P,b))/2*(b-a)}return d}
 act({id:'t3c12t1',ch:12,page:182,title:'Tâche 1 · Nature du mouvement avec un graphique v – t',desc:'Vitesse constante : uniforme ; qui augmente : accéléré ; qui diminue : retardé. La distance est l’aire sous la courbe (valeurs illustratives).',
@@ -1294,7 +1305,7 @@ rep:'Binôme : accéléré de 0 à 4 s, uniforme de 4 à 10 s ; d = 8 × 6 = 48 
 draw:function(S,V){var P=VT[V.x][1],tm=P[P.length-1][0],vm=Math.ceil(Math.max.apply(null,P.map(function(q){return q[1]}))*1.15),t0=tm*(+V.p)/100,v=vAt(P,t0),i,pts=[],m=V.c,d=dAt(P,t0),dT=dAt(P,tm),sl=vAt(P,t0+.001)-vAt(P,Math.max(0,t0-.001)),nat=sl>.001?'accéléré':sl<-.001?'retardé':'uniforme';
  if(t0<=.001)nat=P[0][1]===P[1][1]?'uniforme':'accéléré';
  for(i=0;i<=t0;i+=tm/100)pts.push([i,vAt(P,i)]);pts.push([t0,v]);
- var s=graphe(80,30,520,170,pts,tm,0,vm,EAU,'t (s)','v (m/s)')+C(80+520*t0/tm,200-170*v/vm,6,ROUGE,ENC,1.5)+L(60,285,640,285,GRIS,3)+voit3(90+d/Math.max(dT,1)*480,282,'#378ADD')+T(340,330,'distance parcourue : '+fr(d,1)+' m',{c:'ts'});
+ var s=graphe(80,30,520,170,pts,tm,0,vm,EAU,'t (s)','v (m/s)')+C(80+520*t0/tm,200-170*v/vm,6,ROUGE,ENC,1.5)+L(60,285,640,285,GRIS,3)+voit3(90+d/Math.max(dT,1)*480,282,'#378ADD',V.x)+T(340,330,'distance parcourue : '+fr(d,1)+' m',{c:'ts'});
  return{svg:s,m:[['t',fr(t0,1)+' s'],['v',fr(v,1)+' m/s'],['Nature',m?'?':nat],['Distance (aire)',fr(d,1)+' m']],st:m?['Lisez l’évolution de la vitesse.','info']:['À t = '+fr(t0,1)+' s : mouvement '+nat+'.','ok']}}});
 act({id:'t3c12t2a',ch:12,page:185,title:'Tâche 2 · Forces sur une voiture en mouvement rectiligne',desc:'Forces qui se compensent : mouvement rectiligne uniforme. Sinon : accéléré (force motrice plus grande) ou retardé.',
 in:[{k:'Fm',l:'Force motrice',min:0,max:5000,val:3000,step:100,u:'N'},{k:'Ff',l:'Force de frottement',min:0,max:5000,val:3200,step:100,u:'N'},{k:'fo',l:'Afficher les forces',t:'tog',val:true}],
@@ -1377,15 +1388,29 @@ tache('r1t1',101,1,5,'Masse, volume ou masse volumique','ρ = m / V ; m = ρ × 
  if(e>=1)s+=txt(235,'Relation : '+x[1],'var(--ta)');if(e>=2)s+=txt(275,'Conversion : '+x[2]);if(e>=3)s+=txt(320,x[3],'#639922',22);return {svg:s}});
 /* flottabilité : [titre, liquide, ρ liquide, couleur, objet, ρ objet, couleur] */
 var FL=[['Bois dans l’eau','eau',1,'#378ADD','bois',.7,'#b07a3c'],['Pierre dans l’eau','eau',1,'#378ADD','pierre',2.5,'#77736c'],['Plastique dans l’eau','eau',1,'#378ADD','plastique',.9,'#e05c9a'],['Fer dans l’eau','eau',1,'#378ADD','fer',7.8,'#8d949e'],['Huile et eau colorée','eau colorée',1.01,'#e8d23c','huile',.9,'#d9a521'],['Miel et eau colorée','eau colorée',1.01,'#e8d23c','miel',1.42,'#b96a12'],['Pièce dans l’eau','eau',1,'#378ADD','pièce',7.8,'#c9a227'],['Pièce dans le mercure','mercure',13.6,'#9aa3ad','pièce',7.8,'#c9a227']];
-tache('r1t2',101,2,7,'Flottabilité d’un corps','Un corps flotte si sa masse volumique est inférieure à celle du liquide ; sinon il coule.',FL,function(x){return x[0]},function(x,e){var f=x[5]<x[2],y=e<3?75:f?118:232,s=txt(30,x[0])+R(122,120,156,128,x[3],'none',0,0).replace('<rect','<rect opacity="0.45"')+P('M120 70V250H280V70')+O(200,y,20,x[6])+T(200,275,x[1],{s:14,b:1});
+function F(d,f,st,w){return '<path d="'+d+'" fill="'+(f||'none')+'" stroke="'+(st||'var(--tp)')+'" stroke-width="'+(w===undefined?2.5:w)+'" stroke-linejoin="round" stroke-linecap="round"/>'}
+/* solides et liquides aux formes reconnaissables, centrés en (x,y) */
+function corps(n,x,y,c){var s;
+ if(n==='bois')s=F('M-30 -14H24V16H-30Z','#b07a3c','#6b4519',2)+F('M24 -14L32 -20V10L24 16Z','#8a5a28','#6b4519',2)+F('M-30 -14L-22 -20H32L24 -14Z','#cf9a58','#6b4519',2)+F('M-24 -5Q-8 -9 6 -4T20 -6M-24 6Q-6 2 4 7T20 4','none','#6b4519',1.2);
+ else if(n==='pierre')s=F('M-26 8L-22 -12L-6 -22L14 -18L27 -2L20 16L-8 20Z','#7d7a74','#3d3b37',2)+F('M-22 -12L-4 -6L14 -18M-4 -6L2 19M-4 -6L27 -2','none','#55524d',1.5);
+ else if(n==='plastique')s=F('M-30 -12H14Q22 -10 24 -5H31V7H24Q22 12 14 14H-30Q-34 1 -30 -12Z','rgba(224,92,154,.6)','#8e2d5c',2)+F('M31 -6H37V8H31Z','#3b82d6','#1c4f8a',1.5)+F('M-20 -12V14M-6 -12V14M-28 -6H8','none','#fbd3e6',1.5);
+ else if(n==='fer')s=F('M-24 0L-12 -21H12L24 0L12 21H-12Z','#8d949e','#3f444c',2.5)+'<circle r="10" fill="#4d535b" stroke="#2d3137" stroke-width="2"/>'+F('M-18 -3L-10 -16H6','none','#e5e9ee',3);
+ else if(n==='pièce')s='<circle r="23" fill="#d4ac2b" stroke="#7d6208" stroke-width="3"/><circle r="17" fill="none" stroke="#8f7210" stroke-width="1.5" stroke-dasharray="3 3"/>'+T(0,6,'1 DH',{s:13,b:1,f:'#5c4600'});
+ else s=F('M0 -26C10 -10 21 -2 21 8C21 19 12 25 0 25C-12 25 -21 19 -21 8C-21 -2 -10 -10 0 -26Z',c,'#6e4a0c',2)+F('M-11 7Q-11 -2 -4 -9','none','#fff3c4',3.5);
+ return '<g transform="translate('+x+' '+y+')">'+s+'</g>'}
+tache('r1t2',101,2,7,'Flottabilité d’un corps','Un corps flotte si sa masse volumique est inférieure à celle du liquide ; sinon il coule.',FL,function(x){return x[0]},function(x,e){var f=x[5]<x[2],y=e<3?75:f?118:232,s=txt(30,x[0])+R(122,120,156,128,x[3],'none',0,0).replace('<rect','<rect opacity="0.45"')+P('M108 62Q120 64 120 76V238Q120 250 132 250H268Q280 250 280 238V66')+P('M122 120Q200 128 278 120','rgba(60,110,170,.7)',2)+P('M132 82V228','rgba(150,190,230,.8)',4)+corps(x[4],200,y,x[6])+T(200,275,x[1],{s:14,b:1});
  if(e>=1)s+=T(320,110,'ρ '+x[4]+' = '+fr(x[5])+' g/cm³',{a:'start',s:18,b:1})+T(320,140,'ρ '+x[1]+' = '+fr(x[2])+' g/cm³',{a:'start',s:18,b:1});
  if(e>=2)s+=T(320,185,fr(x[5])+(f?' < ':' > ')+fr(x[2]),{a:'start',s:22,b:1,f:'var(--ta)'});if(e>=3)s+=T(320,235,f?'Le corps flotte.':'Le corps coule.',{a:'start',s:22,b:1,f:'#639922'});return {svg:s}});
 /* molécules : atomes C, O, H, N */
 var AC={C:'#222',O:'#d9363e',H:'#f4f4f4',N:'#2f8fe0'},AN={C:'carbone',O:'oxygène',H:'hydrogène',N:'azote'};
-function mol(a,cx,cy){var n=a.length,s='';a.split('').forEach(function(t,i){s+=O(cx+(i-(n-1)/2)*24,cy,14,AC[t])});return s}
+/* géométrie des molécules : [dx,dy] dans l’ordre des atomes */
+var GEO={HOH:[[-19,12],[0,0],[19,12]],HHCHH:[[-24,-6],[-6,-23],[0,0],[22,9],[-9,21]],HHNH:[[-21,11],[0,23],[0,0],[21,11]],HOOH:[[-32,11],[-13,0],[13,0],[32,-11]]},RAY={H:11,C:16,N:15,O:15};
+function mol(a,cx,cy){var at=a.split('').map(function(t,i){var g=GEO[a]?GEO[a][i]:[(i-(a.length-1)/2)*(t==='H'?17:24),0];return [t,cx+g[0],cy+g[1]]}),s='';
+ at.sort(function(p,q){return (p[0]==='H'?0:1)-(q[0]==='H'?0:1)});if(a==='HHNH'||a==='HHCHH')at.sort(function(p,q){return (p[0]==='H'?0:1)-(q[0]==='H'?0:1)});
+ at.forEach(function(p){s+=O(p[1],p[2],RAY[p[0]],AC[p[0]])+'<circle cx="'+p[1]+'" cy="'+p[2]+'" r="'+RAY[p[0]]+'" fill="url(#sph)"/>'});return s}
 function compte(a){var c={};a.split('').forEach(function(t){c[t]=(c[t]||0)+1});return c}
 var MO=[['Eau','HOH','H₂O'],['Dioxyde de carbone','OCO','CO₂'],['Diazote','NN','N₂'],['Monoxyde de carbone','CO','CO'],['Dioxygène','OO','O₂'],['Méthane','HHCHH','CH₄'],['Dihydrogène','HH','H₂'],['Ammoniac','HHNH','NH₃']];
-tache('r2t1',102,1,14,'Du modèle à la formule','Chaque couleur est un atome ; l’indice indique le nombre d’atomes.',MO,function(x){return x[0]},function(x,e){var c=compte(x[1]),k=Object.keys(c),s=txt(35,x[0])+mol(x[1],340,110);
+tache('r2t1',102,1,14,'Du modèle à la formule','Chaque couleur est un atome ; l’indice indique le nombre d’atomes.',MO,function(x){return x[0]},function(x,e){var c=compte(x[1]),k=Object.keys(c),s=txt(35,x[0])+'<g transform="translate(340 100) scale(1.7) translate(-340 -100)">'+mol(x[1],340,100)+'</g>';
  if(e>=1)k.forEach(function(t,i){s+=O(250,165+i*34,11,AC[t])+T(272,171+i*34,AN[t]+(e>=2?' : '+c[t]:''),{a:'start',s:18,b:1})});if(e>=3)s+=txt(325,'Formule : '+x[2],'#639922',24);return {svg:s}});
 /* équations : [titre, réactifs, produits] ; chaque terme = [coefficient, modèle, formule] */
 var EQ=[['Carbone + dioxygène',[[1,'C','C'],[1,'OO','O₂']],[[1,'OCO','CO₂']]],['Carbone + dioxygène → monoxyde',[[2,'C','C'],[1,'OO','O₂']],[[2,'CO','CO']]],['Dihydrogène + dioxygène',[[2,'HH','H₂'],[1,'OO','O₂']],[[2,'HOH','H₂O']]],['Décomposition de l’eau oxygénée',[[2,'HOOH','H₂O₂']],[[2,'HOH','H₂O'],[1,'OO','O₂']]]];
@@ -1764,4 +1789,5 @@ document.addEventListener('fullscreenchange',function(){[60,400,1000].forEach(fu
  var b=document.body;b.style.transform='translateZ(0)';void b.offsetHeight;
  requestAnimationFrame(function(){b.style.transform='';window.dispatchEvent(new Event('resize'))})},ms)})});
 </script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="sph" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".25" stop-color="#fff" stop-opacity=".45"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></radialGradient></defs></svg>
 </body></html>
